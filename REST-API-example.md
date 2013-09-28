@@ -35,7 +35,7 @@ $ curl -d "username=test" -d "password=test" http://localhost:3000/v1/signup
 }
 ```
 
-By default unauthenticated user is anonymous user and he **cannot** edit or delete his posts or comments, so in the examples below I'm assuming cookie connect.sid is set to a current session. (e.g. -b "cookie.sid=your_cookie_here".)
+By default unauthenticated user is anonymous user and he **cannot** edit, delete his posts, comments and personal information, so in the examples below I'm assuming cookie connect.sid is set to a current session. (e.g. -b "cookie.sid=your_cookie_here".)
 
 Post
 ----
@@ -424,6 +424,94 @@ $ curl -X PATCH -d "email=test@example.com" -d "screenName=newTest" -d "receiveE
   },
   "rss": [
     "http://rss"
+  ]
+}
+```
+
+Stats
+-----
+
+1. Get top users who likes more than other
+```
+$ curl http://localhost:3000/v1/top/likes
+[
+  {
+    "id": "fa7d253f-7a70-452f-924b-bda7953a5321",
+    "username": "test",
+    "info": {
+      "screenName": "test",
+      "email": "test@example.com",
+      "receiveEmails": "0"
+    },
+    "score": "0"
+  },
+  {
+    "id": "0b1bd0dc-9f10-4002-bcff-3cc7e6e8c02e",
+    "username": "anonymous",
+    "info": {
+      "screenName": "anonymous"
+    },
+    "score": "0"
+  }
+]
+```
+
+Tags
+----
+
+1. Get tags sorted by frequency
+```
+$ curl http://localhost:3000/v1/tags
+[
+  "#world",
+  "#hello"
+]
+```
+
+Search
+------
+
+1. Simple search by a keyword
+```
+$ $ curl http://localhost:3000/v1/search/hel
+{
+  "posts": [
+    {
+      "id": "88699b63-48b9-4ca5-b4f8-02909b3f4507",
+      "body": "Hello world",
+      "createdAt": 1380398266250,
+      "updatedAt": 1380398266250,
+      "groups": [],
+      "comments": [],
+      "attachments": [],
+      "likes": [],
+      "createdBy": {
+        "id": "0b1bd0dc-9f10-4002-bcff-3cc7e6e8c02e",
+        "username": "anonymous",
+        "info": {
+          "screenName": "anonymous"
+        }
+      }
+    },
+    {
+      "id": "4163f133-a580-4bbf-a59e-97825e3762fa",
+      "body": "#hello",
+      "createdAt": 1380400485640,
+      "updatedAt": 1380400485641,
+      "groups": [],
+      "comments": [],
+      "attachments": [],
+      "likes": [],
+      "createdBy": {
+        "id": "fa7d253f-7a70-452f-924b-bda7953a5321",
+        "username": "test",
+        "info": {
+          "screenName": "test",
+          "email": "test@example.com",
+          "receiveEmails": "0"
+        }
+      }
+    }
   ]
 }
 ```
