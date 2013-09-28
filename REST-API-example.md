@@ -157,3 +157,127 @@ $ curl -X PATCH -d "body=test" http://localhost:3000/v1/comments/984a2f8f-c0e8-4
 $ curl -X DELETE http://localhost:3000/v1/comments/984a2f8f-c0e8-4b15-8f4e-e74d353210fc
 {}
 ```
+Timeline
+--------
+
+1. Get user timeline
+```
+$ curl http://localhost:3000/v1/timeline/anonymous
+{
+  "id": "0f8320aa-a31a-4edc-9bab-3643fd92c1ef",
+  "name": "Posts",
+  "user": {
+    "id": "0b1bd0dc-9f10-4002-bcff-3cc7e6e8c02e",
+    "username": "anonymous",
+    "type": "user",
+    "info": {
+      "screenName": "anonymous"
+    },
+    "statistics": {
+      "userId": "0b1bd0dc-9f10-4002-bcff-3cc7e6e8c02e",
+      "posts": "1",
+      "likes": "0",
+      "discussions": "0",
+      "subscribers": "1",
+      "subscriptions": "1"
+    },
+    "subscribers": [
+      {
+        "id": "fa7d253f-7a70-452f-924b-bda7953a5321",
+        "username": "test"
+      }
+    ],
+    "subscriptions": [
+      {
+        "id": "e959db46-c2a5-4fee-95be-5f0aed0134a9",
+        "name": "Posts",
+        "user": {
+          "id": "fa7d253f-7a70-452f-924b-bda7953a5321",
+          "username": "test"
+        }
+      },
+      {
+        "id": "9b884493-8ec0-4fc6-8432-946e676aa660",
+        "name": "Likes",
+        "user": {
+          "id": "fa7d253f-7a70-452f-924b-bda7953a5321",
+          "username": "test"
+        }
+      },
+      {
+        "id": "4cd94d9e-4f2e-4682-b17f-3b04b6737133",
+        "name": "Comments",
+        "user": {
+          "id": "fa7d253f-7a70-452f-924b-bda7953a5321",
+          "username": "test"
+        }
+      }
+    ]
+  },
+  "posts": [
+    {
+      "id": "88699b63-48b9-4ca5-b4f8-02909b3f4507",
+      "body": "Hello world",
+      "createdAt": 1380398266250,
+      "updatedAt": 1380398266250,
+      "comments": [],
+      "attachments": [],
+      "likes": [],
+      "createdBy": {
+        "id": "0b1bd0dc-9f10-4002-bcff-3cc7e6e8c02e",
+        "username": "anonymous",
+        "info": {
+          "screenName": "anonymous"
+        }
+      },
+      "groups": [
+        {
+          "id": "0b1bd0dc-9f10-4002-bcff-3cc7e6e8c02e",
+          "username": "anonymous",
+          "info": {
+            "screenName": "anonymous"
+          }
+        }
+      ]
+    }
+  ],
+  "subscribers": [
+    {
+      "id": "fa7d253f-7a70-452f-924b-bda7953a5321",
+      "username": "test"
+    }
+  ]
+}
+```
+
+2. List of subscribers to a timeline
+```
+$ curl http://localhost:3000/v1/timeline/0f8320aa-a31a-4edc-9b-3643fd92c1ef/subscribers
+[
+  {
+    "id": "fa7d253f-7a70-452f-924b-bda7953a5321",
+    "username": "test",
+    "info": {
+      "screenName": "test"
+    }
+  }
+]
+```
+
+3. Subscribe to a timeline
+```
+curl -X POST http://localhost:3000/v1/timeline/e959db46-c2a5-4fee-95be-5f0aed0134a9/subscribe
+{
+  "err": null,
+  "status": "success"
+}
+```
+
+4. Unsubscribe to a timeline
+```
+curl -X POST http://localhost:3000/v1/timeline/e959db46-c2a5-4fee-95be-5f0aed0134a9/unsubscribe
+{
+  "err": null,
+  "status": "success"
+}
+```
