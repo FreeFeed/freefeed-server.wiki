@@ -1,8 +1,8 @@
 Authentication
 --------------
 
-curl -d "username=test" -d "password=test" http://localhost:3000/v1/session
-
+```
+$ curl -d "username=test" -d "password=test" http://localhost:3000/v1/session
 {
   "err": null,
   "status": "success",
@@ -16,11 +16,13 @@ curl -d "username=test" -d "password=test" http://localhost:3000/v1/session
     }
   }
 }
+```
 
 Registration
 ------------
 
-curl -d "username=test" -d "password=test" http://localhost:3000/v1/signup
+```
+$ curl -d "username=test" -d "password=test" http://localhost:3000/v1/signup
 {
   "err": null,
   "status": "success",
@@ -32,3 +34,4 @@ curl -d "username=test" -d "password=test" http://localhost:3000/v1/signup
     }
   }
 }
+```
