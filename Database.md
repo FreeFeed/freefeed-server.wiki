@@ -1,6 +1,3 @@
-Database
-========
-
 ```
 username:<username>:uid
 

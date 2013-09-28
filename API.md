@@ -1,6 +1,3 @@
-API
-===
-
 ### Timeline
 - GET /v1/timeline/:username - returns all posts from user <username>
 - GET /v1/timeline/everyone - returns all posts from everyone
