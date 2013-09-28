@@ -157,6 +157,7 @@ $ curl -X PATCH -d "body=test" http://localhost:3000/v1/comments/984a2f8f-c0e8-4
 $ curl -X DELETE http://localhost:3000/v1/comments/984a2f8f-c0e8-4b15-8f4e-e74d353210fc
 {}
 ```
+
 Timeline
 --------
 
@@ -276,6 +277,105 @@ curl -X POST http://localhost:3000/v1/timeline/e959db46-c2a5-4fee-95be-5f0aed013
 4. Unsubscribe to a timeline
 ```
 curl -X POST http://localhost:3000/v1/timeline/e959db46-c2a5-4fee-95be-5f0aed0134a9/unsubscribe
+{
+  "err": null,
+  "status": "success"
+}
+```
+
+Users and groups
+----------------
+
+1. Get current user info
+```
+$ curl http://localhost:3000/v1/whoami
+{
+  "id": "0b1bd0dc-9f10-4002-bcff-3cc7e6e8c02e",
+  "username": "anonymous",
+  "type": "user",
+  "info": {
+    "screenName": "anonymous"
+  },
+  "rss": []
+}
+```
+
+2. Get user info
+```
+$ curl http://localhost:3000/v1/users/0b1bd0dc-9f10-4002-bcff-cc7e6e8c02e
+{
+  "id": "0b1bd0dc-9f10-4002-bcff-3cc7e6e8c02e",
+  "username": "anonymous",
+  "type": "user",
+  "info": {
+    "screenName": "anonymous"
+  },
+  "rss": []
+}
+```
+
+3. Get user subscriptions
+```
+$ curl http://localhost:3000/v1/users/anonymous/subscriptions
+[
+  {
+    "id": "e959db46-c2a5-4fee-95be-5f0aed0134a9",
+    "name": "Posts",
+    "user": {
+      "id": "fa7d253f-7a70-452f-924b-bda7953a5321",
+      "username": "test",
+      "type": "user",
+      "info": {
+        "screenName": "test"
+      }
+    }
+  },
+  {
+    "id": "9b884493-8ec0-4fc6-8432-946e676aa660",
+    "name": "Likes",
+    "user": {
+      "id": "fa7d253f-7a70-452f-924b-bda7953a5321",
+      "username": "test",
+      "type": "user",
+      "info": {
+        "screenName": "test"
+      }
+    }
+  },
+  {
+    "id": "4cd94d9e-4f2e-4682-b17f-3b04b6737133",
+    "name": "Comments",
+    "user": {
+      "id": "fa7d253f-7a70-452f-924b-bda7953a5321",
+      "username": "test",
+      "type": "user",
+      "info": {
+        "screenName": "test"
+      }
+    }
+  }
+]
+```
+
+4. Get user's subscribers
+```
+$ curl http://localhost:3000/v1/users/anonymous/subscribers
+{
+  "subscribers": [
+    {
+      "id": "fa7d253f-7a70-452f-924b-bda7953a5321",
+      "username": "test",
+      "info": {
+        "screenName": "test"
+      }
+    }
+  ]
+}
+```
+
+5. Unsubscribe user from a user or a group
+```
+$ curl -X DELETE http://localhost:3000/v1/users/anonymous/subscribers/fa7d253f-7a70-452f-924b-bda7953a5321
 {
   "err": null,
   "status": "success"
