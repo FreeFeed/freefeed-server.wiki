@@ -1,3 +1,5 @@
+Pepyatka uses Redis key-value storage as a database:
+
 ```
 username:<username>:uid
 
