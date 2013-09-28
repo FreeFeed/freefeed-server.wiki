@@ -26,9 +26,11 @@ Assets
 ------
 
 This application uses AMD/RequireJS to separate files to controllers,
-routers, models and templates. To bundle all of them into a single
+routers, models and templates. To bundle all of them to a single
 bundle you need to install RequireJS in your system and then run: r.js
--o build.js.
+-o build.js. This will build scripts and put them to ./dist folder 
+after this you need to copy ./dist/main.js and ./dist/common.js to 
+./public/js.
 
 For any additional options feel free to look into build.js file. By
 default it generates two files: common.js which includes all libraries
