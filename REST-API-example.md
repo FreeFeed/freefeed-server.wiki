@@ -35,7 +35,7 @@ $ curl -d "username=test" -d "password=test" http://localhost:3000/v1/signup
 }
 ```
 
-By default unauthenticated user is anonymous user, however in the examples below I'm assuming cookie connect.sid is set to a current session. (-b "cookie.sid=your_cookie_here").
+By default unauthenticated user is anonymous user and he **cannot** edit or delete his posts or comments, so in the examples below I'm assuming cookie connect.sid is set to a current session. (e.g. -b "cookie.sid=your_cookie_here".)
 
 Post
 ----
@@ -144,4 +144,16 @@ $ curl -d "postId=b03fb549-7e49-4c3d-af88-12525ec32984" -d "body=comment" http:/
     }
   }
 }
+```
+
+2. Update comment
+```
+$ curl -X PATCH -d "body=test" http://localhost:3000/v1/comments/984a2f8f-c0e8-4b15-8f4e-e74d353210fc
+{}
+```
+
+3. Delete comment
+```
+$ curl -X DELETE http://localhost:3000/v1/comments/984a2f8f-c0e8-4b15-8f4e-e74d353210fc
+{}
 ```
