@@ -10,3 +10,8 @@ Find out more
 1. [Database](https://github.com/epicmonkey/pepyatka/wiki/Database)
 1. [API](https://github.com/epicmonkey/pepyatka/wiki/API)
 1. [NTLM support](https://github.com/epicmonkey/pepyatka/wiki/NTLM-support)
+
+Contribute
+----------
+
+1. [Code style](https://github.com/epicmonkey/pepyatka/wiki/Code-style)
