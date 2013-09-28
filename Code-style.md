@@ -4,7 +4,7 @@
 
 1. General rules
 
-  This project uses this rules:
+  This project uses these rules:
       * Spaces only, no tabs
       * Indent size to 2 spaces characters
       * Eliminating end of line whitespace
