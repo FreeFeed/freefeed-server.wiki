@@ -1,3 +1,5 @@
+For API examples you can follow [this page](https://github.com/epicmonkey/pepyatka/wiki/REST-API-example).
+
 ### Timeline
 - GET /v1/timeline/:username - returns all posts from user <username>
 - GET /v1/timeline/everyone - returns all posts from everyone
