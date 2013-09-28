@@ -31,7 +31,6 @@
 - POST /v1/users # it's a dup of sign up
 - DELETE /v1/users/:userId
 - GET /v1/users/:userId/feedinfo # dup of first method
-- not implemented yet
 - PATCH /v1/users/:userId
 
 ### Statistics
