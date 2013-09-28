@@ -109,3 +109,15 @@ curl -b "connect.sid=s%3A2H%2FlKW2M%2BC1qsjkwuIOrfL2q.WtQIfmenzNYqVfsfR2opIM5CeD
 curl -b "connect.sid=s%3A2H%2FlKW2M%2BC1qsjkwuIOrfL2q.WtQIfmenzNYqVfsfR2opIM5CeDg3y1%2FQNy7nCwJsT14" -X DELETE http://localhost:3000/v1/posts/237318ed-0c51-4c0a-9be8-2904d3458ce8
 {}
 ```
+
+5. Like post
+```
+curl -b "connect.sid=s%3A2H%2FlKW2M%2BC1qsjkwuIOrfL2q.WtQIfnzNYqVfsfR2opIM5CeDg3y1%2FQNy7nCwJsT14" -X POST http://localhost:3000/v1/posts/b03fb549-7e49-4c3d-af88-12525ec32984/like
+{}
+```
+
+6. Unlike post
+```
+curl -b "connect.sid=s%3A2H%2FlKW2M%2BC1qsjkwuIOrfL2q.WtQIfnzNYqVfsfR2opIM5CeDg3y1%2FQNy7nCwJsT14" -X POST http://localhost:3000/v1/posts/b03fb549-7e49-4c3d-af88-12525ec32984/unlike
+{}
+```
