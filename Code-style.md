@@ -21,16 +21,16 @@
 
    // Good
    if (condition)
-      doSomething();
+     doSomething();
 
    // Bad
    if ( condition ) {
-      // statements
+     // statements
    }
 
    // Good
    if (condition) {
-      // statements
+     // statements
    }
 
    // Bad
