@@ -20,7 +20,7 @@ Configuration
 - Run elasticsearch
 - Run server: node ./server.js
 - Run search daemon: node ./bin/search-daemon.js
-- Run rss daemon: node ./bin/search-daemon.js
+- Run rss daemon: node ./bin/rss-daemon.js 1 (1 is a number of background workers)
 
 Assets
 ------
