@@ -13,13 +13,11 @@ Configuration
 - Make sure to update secret token: cp ./conf/envDefault.js to
   ./conf/envLocal.js.
 - Install dependencies: npm install
-- Update translation file: cp ./public/config/envDefault.js
-  ./public/config/envLocal.js
-- Install mocha globally in the system: npm install -g mocha
-- Check there are no broken tests: jake test
+- Check there are no broken tests: npm test
 - Run elasticsearch
 - Run server: node ./server.js
 - Run search daemon: node ./bin/search-daemon.js
+- Run mailer daemon: node ./bin/mailer-daemon.js
 - Run rss daemon: node ./bin/rss-daemon.js 1 (1 is a number of background workers)
 
 Assets
