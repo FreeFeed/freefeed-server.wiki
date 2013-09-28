@@ -35,12 +35,14 @@ $ curl -d "username=test" -d "password=test" http://localhost:3000/v1/signup
 }
 ```
 
+By default unauthenticated user is anonymous user, however in the examples below I'm assuming cookie connect.sid is set to a current session. (-b "cookie.sid=your_cookie_here").
+
 Post
 ----
 
 1. Create new post
 ```
-curl -b "connect.sid=s%3A2H%2FlKW2M%2BC1qsjkwuIOrfL2q.WtQIfmnzNYqVfsfR2opIM5CeDg3y1%2FQNy7nCwJsT14" -d "body=test2" http://localhost:3000/v1/posts
+$ curl -d "body=test2" http://localhost:3000/v1/posts
 {
   "id": "237318ed-0c51-4c0a-9be8-2904d3458ce8",
   "body": "test2",
@@ -100,24 +102,46 @@ $ curl http://localhost:3000/v1/posts/237318ed-0c51-4c0a-9be8-2904d3458ce8
 
 3. Update post
 ```
-curl -b "connect.sid=s%3A2H%2FlKW2M%2BC1qsjkwuIOrfL2q.WtQIfmenzNYqVfsfR2opIM5CeDg3y1%2FQNy7nCwJsT14" -d "body=test" -X PATCH http://localhost:3000/v1/posts/237318ed-0c51-4c0a-9be8-2904d3458ce8
+$ curl -d "body=test" -X PATCH http://localhost:3000/v1/posts/237318ed-0c51-4c0a-9be8-2904d3458ce8
 {}
 ```
 
 4. Delete post
 ```
-curl -b "connect.sid=s%3A2H%2FlKW2M%2BC1qsjkwuIOrfL2q.WtQIfmenzNYqVfsfR2opIM5CeDg3y1%2FQNy7nCwJsT14" -X DELETE http://localhost:3000/v1/posts/237318ed-0c51-4c0a-9be8-2904d3458ce8
+$ curl -X DELETE http://localhost:3000/v1/posts/237318ed-0c51-4c0a-9be8-2904d3458ce8
 {}
 ```
 
 5. Like post
 ```
-curl -b "connect.sid=s%3A2H%2FlKW2M%2BC1qsjkwuIOrfL2q.WtQIfnzNYqVfsfR2opIM5CeDg3y1%2FQNy7nCwJsT14" -X POST http://localhost:3000/v1/posts/b03fb549-7e49-4c3d-af88-12525ec32984/like
+$ curl -X POST http://localhost:3000/v1/posts/b03fb549-7e49-4c3d-af88-12525ec32984/like
 {}
 ```
 
 6. Unlike post
 ```
-curl -b "connect.sid=s%3A2H%2FlKW2M%2BC1qsjkwuIOrfL2q.WtQIfnzNYqVfsfR2opIM5CeDg3y1%2FQNy7nCwJsT14" -X POST http://localhost:3000/v1/posts/b03fb549-7e49-4c3d-af88-12525ec32984/unlike
+$ curl -X POST http://localhost:3000/v1/posts/b03fb549-7e49-4c3d-af88-12525ec32984/unlike
 {}
+```
+
+Comments
+--------
+
+1. Add new comment
+```
+$ curl -d "postId=b03fb549-7e49-4c3d-af88-12525ec32984" -d "body=comment" http://localhost:3000/v1/comments
+{
+  "id": "c2ce761f-6147-4c1d-b0ad-2c14c89292a1",
+  "body": "comment",
+  "postId": "b03fb549-7e49-4c3d-af88-12525ec32984",
+  "createdAt": 1380397766986,
+  "updatedAt": 1380397766986,
+  "createdBy": {
+    "id": "135b41b3-8193-4612-be7c-38e058a073b6",
+    "username": "anonymous",
+    "info": {
+      "screenName": "anonymous"
+    }
+  }
+}
 ```
