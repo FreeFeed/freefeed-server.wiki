@@ -381,3 +381,28 @@ $ curl -X DELETE http://localhost:3000/v1/users/anonymous/subscribers/fa7d253f-7
   "status": "success"
 }
 ```
+
+6. Give user group admin righs
+```
+$ curl -X POST http://localhost:3000/v1/users/group/subscribers/fa7d253f-7a70-452f-924b-bda7953a5321/admin
+{
+  "err": null,
+  "status": "success"
+}
+```
+
+7. Remove admin rights
+$ curl -X POST http://localhost:3000/v1/users/group/subscribers/fa7d253f-7a70-452f-924b-bda7953a5321/unadmin
+{
+  "err": null,
+  "status": "success"
+}
+
+8. Delete group (users for the time being are permanent)
+```
+$ curl -X DELETE http://localhost:3000/v1/users/2f4d64f5-5c3a-4dfd-8a16-fd894e9aa9a5
+{
+  "err": null,
+  "status": "success"
+}
+```
