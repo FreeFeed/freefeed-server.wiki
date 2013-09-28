@@ -392,11 +392,13 @@ $ curl -X POST http://localhost:3000/v1/users/group/subscribers/fa7d253f-7a70-45
 ```
 
 7. Remove admin rights
+```
 $ curl -X POST http://localhost:3000/v1/users/group/subscribers/fa7d253f-7a70-452f-924b-bda7953a5321/unadmin
 {
   "err": null,
   "status": "success"
 }
+```
 
 8. Delete group (users for the time being are permanent)
 ```
@@ -404,5 +406,24 @@ $ curl -X DELETE http://localhost:3000/v1/users/2f4d64f5-5c3a-4dfd-8a16-fd894e9a
 {
   "err": null,
   "status": "success"
+}
+```
+
+9. Update user info
+```
+```
+$ curl -X PATCH -b "connect.sid=s%3AiHHXqJINZ5gH%2F48QR2Bo%2F%2F%2BAFQ%2Bc7ifyvG9AE3inJnQEQGi6CU4w" -d "email=test@example.com" -d "screenName=newTest" -d "receiveEmails=1" -d "rss[]=http://rss" http://localhost:3000/v1/users/fa7d253f-7a70-452f-924b-bda7953a5321
+{
+  "id": "fa7d253f-7a70-452f-924b-bda7953a5321",
+  "username": "test",
+  "type": "user",
+  "info": {
+    "screenName": "test",
+    "email": "test@example.com",
+    "receiveEmails": "1"
+  },
+  "rss": [
+    "http://rss"
+  ]
 }
 ```
