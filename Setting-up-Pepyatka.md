@@ -1,6 +1,3 @@
-Setting up Pepyatka
-===================
-
 Prerequisites
 -------------
 
