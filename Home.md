@@ -17,3 +17,8 @@ Contribute
 
 1. [How to contribute](https://github.com/epicmonkey/pepyatka/wiki/How-to-contribute)
 1. [Code style](https://github.com/epicmonkey/pepyatka/wiki/Code-style)
+
+Releases
+--------
+
+1. [Release strategy](https://github.com/epicmonkey/pepyatka/wiki/Release-strategy)
