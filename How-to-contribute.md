@@ -9,3 +9,5 @@ Everyone loves pull requests, so here's a quick guide:
 After this maintainers will review the code and if not accept will comment on it. After all parties agree we'll merge that pull request into the main line.
 
 You might want to review [Code style](https://github.com/epicmonkey/pepyatka/wiki/Code-style) before doing any real work.
+
+If it happens and you ask yourself: "What can I do for this shiny project?". Boldly go to [Issues](https://github.com/epicmonkey/pepyatka/issues?direction=desc&sort=updated&state=open) page and take one with the closest milestone.
