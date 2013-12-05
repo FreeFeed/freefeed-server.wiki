@@ -10,4 +10,4 @@ After this maintainers will review the code and if not accept will comment on it
 
 You might want to review [Code style](https://github.com/epicmonkey/pepyatka/wiki/Code-style) before doing any real work.
 
-If it happens and you ask yourself: "What can I do for this shiny project?". Boldly go to [Issues](https://github.com/epicmonkey/pepyatka/issues?direction=desc&sort=updated&state=open) page and take one with the closest milestone.
+If it happens and you ask yourself: "What can I do for this shiny project?". Boldly go to [Issues](https://github.com/epicmonkey/pepyatka/issues?direction=desc&sort=updated&state=open) page and take one of them with the closest milestone.
