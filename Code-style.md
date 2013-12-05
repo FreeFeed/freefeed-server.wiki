@@ -5,11 +5,11 @@
 1. General rules
 
   This project uses these rules:
-      * Spaces only, no tabs
-      * Indent size to 2 spaces characters
-      * Eliminating end of line whitespace
-      * Eliminating blank line whitespace
-      * Double quotes are preferable
+     * Spaces only, no tabs
+     * Indent size to 2 spaces characters
+     * Eliminating end of line whitespace
+     * Eliminating blank line whitespace
+     * Double quotes are preferable
 
 1. Beautiful syntax
 
