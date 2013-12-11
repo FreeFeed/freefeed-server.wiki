@@ -23,3 +23,10 @@ Releases
 --------
 
 1. [Release strategy](https://github.com/epicmonkey/pepyatka/wiki/Release-strategy)
+
+Community
+---------
+
+1. Mailing-lists: https://groups.google.com/d/forum/pepyatka-dev and https://groups.google.com/d/forum/pepyatka-security
+1. FriendFeed group: http://friendfeed.com/pepyatka
+1. Pepyatka group: http://pepyatka.com/users/pepyatka
