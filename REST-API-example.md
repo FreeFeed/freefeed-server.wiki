@@ -2,6 +2,7 @@ Sessions
 --------
 
 ### 1. Authentication
+#### 1. Success
 ```
 $ curl -d "username=test" -d "password=test" http://localhost:3000/v1/session
 {
@@ -14,12 +15,26 @@ $ curl -d "username=test" -d "password=test" http://localhost:3000/v1/session
       "screenName": "test",
       "email": "test@example.com",
       "receiveEmails": "0"
-    }
+    },
+    "rss": []
   }
 }
 ```
 
+#### 2. Failure
+```
+$ curl -d "username=test" -d "password=test" http://localhost:3000/v1/session
+{
+  "err": "user test doesn't exist",
+  "status": "fail"
+}
+```
+
 ### 2. Registration
+
+By default an unauthenticated user is an anonymous user and it **cannot** edit, delete its posts, comments and personal information, so in the examples below I'm assuming cookie connect.sid is set to a current session. (e.g. -b "cookie.sid=your_cookie_here".)
+
+#### 1. Success
 ```
 $ curl -d "username=test" -d "password=test" http://localhost:3000/v1/signup
 {
@@ -30,12 +45,20 @@ $ curl -d "username=test" -d "password=test" http://localhost:3000/v1/signup
     "username": "test",
     "info": {
       "screenName": "test"
-    }
+    },
+    "rss": []
   }
 }
 ```
 
-By default an unauthenticated user is an anonymous user and it **cannot** edit, delete its posts, comments and personal information, so in the examples below I'm assuming cookie connect.sid is set to a current session. (e.g. -b "cookie.sid=your_cookie_here".)
+#### 1. Failure
+```
+curl -d "username=test2" -d "password=test" http://localhost:300/v1/signup
+{
+  "err": "user test2 exists",
+  "status": "fail"
+}
+```
 
 Post
 ----
@@ -56,7 +79,8 @@ $ curl -d "body=test2" http://localhost:3000/v1/posts
     "username": "test",
     "info": {
       "screenName": "test"
-    }
+    },
+    "rss": []
   },
   "groups": [
     {
@@ -64,7 +88,8 @@ $ curl -d "body=test2" http://localhost:3000/v1/posts
       "username": "test",
       "info": {
         "screenName": "test"
-      }
+      },
+      "rss": []
     }
   ]
 }
@@ -86,7 +111,8 @@ $ curl http://localhost:3000/v1/posts/237318ed-0c51-4c0a-9be8-2904d3458ce8
     "username": "test3",
     "info": {
       "screenName": "test3"
-    }
+    },
+    "rss": []
   },
   "groups": [
     {
@@ -94,7 +120,8 @@ $ curl http://localhost:3000/v1/posts/237318ed-0c51-4c0a-9be8-2904d3458ce8
       "username": "test3",
       "info": {
         "screenName": "test3"
-      }
+      },
+      "rss": []
     }
   ]
 }
@@ -141,7 +168,8 @@ $ curl -d "postId=b03fb549-7e49-4c3d-af88-12525ec32984" -d "body=comment" http:/
     "username": "anonymous",
     "info": {
       "screenName": "anonymous"
-    }
+    },
+    rss: []
   }
 }
 ```
@@ -171,6 +199,7 @@ $ curl http://localhost:3000/v1/timeline/anonymous
     "id": "0b1bd0dc-9f10-4002-bcff-3cc7e6e8c02e",
     "username": "anonymous",
     "type": "user",
+    "admins": null,
     "info": {
       "screenName": "anonymous"
     },
@@ -192,9 +221,14 @@ $ curl http://localhost:3000/v1/timeline/anonymous
       {
         "id": "e959db46-c2a5-4fee-95be-5f0aed0134a9",
         "name": "Posts",
+        "admins": null,
         "user": {
           "id": "fa7d253f-7a70-452f-924b-bda7953a5321",
-          "username": "test"
+          "username": "test",
+          "type": "user",
+          "info": {
+            "screenName": "test"
+          }
         }
       },
       {
@@ -202,7 +236,11 @@ $ curl http://localhost:3000/v1/timeline/anonymous
         "name": "Likes",
         "user": {
           "id": "fa7d253f-7a70-452f-924b-bda7953a5321",
-          "username": "test"
+          "username": "test",
+          "type": "user",
+          "info": {
+            "screenName": "test"
+          }
         }
       },
       {
@@ -210,7 +248,11 @@ $ curl http://localhost:3000/v1/timeline/anonymous
         "name": "Comments",
         "user": {
           "id": "fa7d253f-7a70-452f-924b-bda7953a5321",
-          "username": "test"
+          "username": "test",
+          "type": "user",
+          "info": {
+            "screenName": "test"
+          }
         }
       }
     ]
@@ -229,7 +271,8 @@ $ curl http://localhost:3000/v1/timeline/anonymous
         "username": "anonymous",
         "info": {
           "screenName": "anonymous"
-        }
+        },
+        rss: []
       },
       "groups": [
         {
@@ -237,7 +280,8 @@ $ curl http://localhost:3000/v1/timeline/anonymous
           "username": "anonymous",
           "info": {
             "screenName": "anonymous"
-          }
+          },
+          rss: []
         }
       ]
     }
@@ -260,7 +304,8 @@ $ curl http://localhost:3000/v1/timeline/0f8320aa-a31a-4edc-9b-3643fd92c1ef/subs
     "username": "test",
     "info": {
       "screenName": "test"
-    }
+    },
+    "admins": null
   }
 ]
 ```
@@ -321,6 +366,7 @@ $ curl http://localhost:3000/v1/users/anonymous/subscriptions
   {
     "id": "e959db46-c2a5-4fee-95be-5f0aed0134a9",
     "name": "Posts",
+    "admins": null,
     "user": {
       "id": "fa7d253f-7a70-452f-924b-bda7953a5321",
       "username": "test",
@@ -333,6 +379,7 @@ $ curl http://localhost:3000/v1/users/anonymous/subscriptions
   {
     "id": "9b884493-8ec0-4fc6-8432-946e676aa660",
     "name": "Likes",
+    "admins": null,
     "user": {
       "id": "fa7d253f-7a70-452f-924b-bda7953a5321",
       "username": "test",
@@ -345,6 +392,7 @@ $ curl http://localhost:3000/v1/users/anonymous/subscriptions
   {
     "id": "4cd94d9e-4f2e-4682-b17f-3b04b6737133",
     "name": "Comments",
+    "admins": null,
     "user": {
       "id": "fa7d253f-7a70-452f-924b-bda7953a5321",
       "username": "test",
@@ -442,6 +490,7 @@ $ curl http://localhost:3000/v1/top/likes
       "email": "test@example.com",
       "receiveEmails": "0"
     },
+    "rss": [],
     "score": "0"
   },
   {
@@ -450,6 +499,7 @@ $ curl http://localhost:3000/v1/top/likes
     "info": {
       "screenName": "anonymous"
     },
+    "rss": [],
     "score": "0"
   }
 ]
@@ -472,7 +522,7 @@ Search
 
 ### 1. Simple search by a keyword
 ```
-$ $ curl http://localhost:3000/v1/search/hel
+$ curl http://localhost:3000/v1/search/hel
 {
   "posts": [
     {
