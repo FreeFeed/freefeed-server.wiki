@@ -295,7 +295,153 @@ $ curl http://localhost:3000/v1/timeline/anonymous
 }
 ```
 
-### 2. List of subscribers to a timeline
+### 2. Get River of News
+
+``` $ curl https://localhost:30000/v1/timeline
+{
+  "name": "River of news",
+  "id": "cf661652-1256-46a6-a779-f97eac56165f",
+  "subscribers": [],
+  "posts": [
+    {
+      "id": "0d3833f8-dd9d-4d5c-aad6-7f3d3663a273",
+      "body": "test3",
+      "createdAt": 1406020636295,
+      "updatedAt": 1406020795635,
+      "attachments": [],
+      "likes": [],
+      "createdBy": {
+        "id": "07bd526c-de3d-4e19-abd3-c94dcac5bd4a",
+        "username": "test",
+        "type": "user",
+        "info": {
+          "screenName": "test"
+        },
+        "rss": []
+      },
+      "comments": [
+        {
+          "id": "b5ba4bb1-0225-46a8-af33-9c794c70e3c7",
+          "body": "comment",
+          "createdAt": 1406020795631,
+          "updatedAt": 1406020795631,
+          "postId": "0d3833f8-dd9d-4d5c-aad6-7f3d3663a273",
+          "createdBy": {
+            "id": "07bd526c-de3d-4e19-abd3-c94dcac5bd4a",
+            "username": "test",
+            "type": "user",
+            "info": {
+              "screenName": "test"
+            },
+            "rss": []
+          }
+        }
+      ],
+      "groups": [
+        {
+          "id": "07bd526c-de3d-4e19-abd3-c94dcac5bd4a",
+          "username": "test",
+          "type": "user",
+          "info": {
+            "screenName": "test"
+          },
+          "rss": []
+        }
+      ]
+    },
+    {
+      "id": "26e273a0-6759-455a-98b4-7a3da12efe8e",
+      "body": "40",
+      "createdAt": 1405545442426,
+      "updatedAt": 1405545442426,
+      "attachments": [],
+      "comments": [],
+      "likes": [],
+      "createdBy": {
+        "id": "fa300d36-1877-42d9-9601-2e582ad9543b",
+        "username": "anonymous",
+        "type": "user",
+        "info": {
+          "screenName": "anonymous"
+        },
+        "rss": []
+      },
+      "groups": [
+        {
+          "id": "fa300d36-1877-42d9-9601-2e582ad9543b",
+          "username": "anonymous",
+          "type": "user",
+          "info": {
+            "screenName": "anonymous"
+          },
+          "rss": []
+        }
+      ]
+    }
+  ],
+  "user": {
+    "id": "fa300d36-1877-42d9-9601-2e582ad9543b",
+    "username": "anonymous",
+    "type": "user",
+    "admins": null,
+    "info": {
+      "screenName": "anonymous"
+    },
+    "subscribers": [],
+    "statistics": {
+      "userId": "fa300d36-1877-42d9-9601-2e582ad9543b",
+      "posts": "41",
+      "likes": "0",
+      "discussions": "0",
+      "subscribers": "0",
+      "subscriptions": "1"
+    },
+    "subscriptions": [
+      {
+        "id": "b372e59c-c93b-4362-848b-72e881686505",
+        "name": "Likes",
+        "admins": null,
+        "user": {
+          "id": "07bd526c-de3d-4e19-abd3-c94dcac5bd4a",
+          "username": "test",
+          "type": "user",
+          "info": {
+            "screenName": "test"
+          }
+        }
+      },
+      {
+        "id": "8b2d19ba-b43a-4293-8152-947f1d46de55",
+        "name": "Comments",
+        "admins": null,
+        "user": {
+          "id": "07bd526c-de3d-4e19-abd3-c94dcac5bd4a",
+          "username": "test",
+          "type": "user",
+          "info": {
+            "screenName": "test"
+          }
+        }
+      },
+      {
+        "id": "763e84c4-3953-426a-8616-fb6ab0f60b8f",
+        "name": "Posts",
+        "admins": null,
+        "user": {
+          "id": "07bd526c-de3d-4e19-abd3-c94dcac5bd4a",
+          "username": "test",
+          "type": "user",
+          "info": {
+            "screenName": "test"
+          }
+        }
+      }
+    ]
+  },
+  "postsTimelineId": "0198807f-aa3c-4d75-a80e-d576bae3abdf"
+}
+
+### 3. List of subscribers to a timeline
 ```
 $ curl http://localhost:3000/v1/timeline/0f8320aa-a31a-4edc-9b-3643fd92c1ef/subscribers
 [
@@ -310,7 +456,7 @@ $ curl http://localhost:3000/v1/timeline/0f8320aa-a31a-4edc-9b-3643fd92c1ef/subs
 ]
 ```
 
-### 3. Subscribe to a timeline
+### 4. Subscribe to a timeline
 ```
 curl -X POST http://localhost:3000/v1/timeline/e959db46-c2a5-4fee-95be-5f0aed0134a9/subscribe
 {
@@ -319,7 +465,7 @@ curl -X POST http://localhost:3000/v1/timeline/e959db46-c2a5-4fee-95be-5f0aed013
 }
 ```
 
-### 4. Unsubscribe to a timeline
+### 5. Unsubscribe to a timeline
 ```
 curl -X POST http://localhost:3000/v1/timeline/e959db46-c2a5-4fee-95be-5f0aed0134a9/unsubscribe
 {
