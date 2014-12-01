@@ -38,7 +38,8 @@ application.
 Nginx
 -----
 
-Setup nginx as a proxy server:
+For the production environment you may want to setup nginx as a proxy 
+server, however this is totally optional for the development:
 
 ```
 upstream app_pepyatka {
