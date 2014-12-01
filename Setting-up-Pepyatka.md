@@ -15,7 +15,7 @@ Configuration
 - Install dependencies: npm install
 - Check there are no broken tests: npm test
 - Run elasticsearch
-- Run server: node ./server.js
+- Run server: node ./index.js
 - Run search daemon: node ./bin/search-daemon.js
 - Run mailer daemon: node ./bin/mailer-daemon.js
 - Run rss daemon: node ./bin/rss-daemon.js 1 (1 is a number of background workers)
