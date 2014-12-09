@@ -17,7 +17,7 @@ For the application, say, we want to profile User model, so we load profile libr
 ```
   profiler = require('../../lib/profiler')
 ```
-and then at the end of the call says to profile a model:
+and then at the end of the class says to profile it:
 ```
   profiler.profile(User)
 ```
