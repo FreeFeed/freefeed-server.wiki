@@ -12,6 +12,7 @@ Find out more
 1. [API](https://github.com/epicmonkey/pepyatka/wiki/API)
 1. [REST API by examples](https://github.com/epicmonkey/pepyatka/wiki/REST-API-example)
 1. [NTLM support](https://github.com/epicmonkey/pepyatka/wiki/NTLM-support)
+1. [How to profile](https://github.com/pepyatka/pepyatka-server/wiki/How-to-profile)
 
 Contribute
 ----------
