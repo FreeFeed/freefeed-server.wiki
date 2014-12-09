@@ -4,7 +4,7 @@ Sessions
 ### 1. Authentication
 #### 1. Success
 ```
-$ curl -d "username=test" -d "password=test" http://localhost:3000/v1/session
+$ curl -d "username=test" -d "password=test" http://localhost:3000/v2/session
 {
   "err": null,
   "status": "success",
@@ -17,13 +17,14 @@ $ curl -d "username=test" -d "password=test" http://localhost:3000/v1/session
       "receiveEmails": "0"
     },
     "rss": []
-  }
+  },
+  "token": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJ1c2VySWQiOiI4NmM3MWNmZi0xNDQ2LTRhNDItOGJhYi00NGI5OGQ5ZDA3OTEiLCJpYXQiOjE0MTgxNDM4Mzl9.dPOV0GyHKmgs2PL7F9pYuZIjiF3xRsDZ3HGDaxMd4oo"
 }
 ```
 
 #### 2. Failure
 ```
-$ curl -d "username=test" -d "password=test" http://localhost:3000/v1/session
+$ curl -d "username=test" -d "password=test" http://localhost:3000/v2/session
 {
   "err": "user test doesn't exist",
   "status": "fail"
@@ -32,11 +33,11 @@ $ curl -d "username=test" -d "password=test" http://localhost:3000/v1/session
 
 ### 2. Registration
 
-By default an unauthenticated user is an anonymous user and it **cannot** edit, delete its posts, comments and personal information, so in the examples below I'm assuming cookie connect.sid is set to a current session. (e.g. -b "cookie.sid=your_cookie_here".)
+By default an unauthenticated user is an anonymous user and it **cannot** edit, delete its posts, comments and personal information, so in the examples below I assume we're passing "token=XXX" in addition to all other parameters. (e.g. -b "token=XXX" if it's POST request or "?token=" if it's GET request.)
 
 #### 1. Success
 ```
-$ curl -d "username=test" -d "password=test" http://localhost:3000/v1/signup
+$ curl -d "username=test" -d "password=test" http://localhost:3000/v2/signup
 {
   "err": null,
   "status": "success",
@@ -47,13 +48,14 @@ $ curl -d "username=test" -d "password=test" http://localhost:3000/v1/signup
       "screenName": "test"
     },
     "rss": []
-  }
+  },
+  "token": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJ1c2VySWQiOiI5ZTg4NjE3OC1mNGU1LTQ1OWItODhhZi04ZWYyZDY2ZjljYjEiLCJpYXQiOjE0MTgxNDM4ODV9.pf8AIeu3VYMMzzaDaJ3V-yHyTPnAwNwdFG2kMuXVut8"
 }
 ```
 
 #### 1. Failure
 ```
-curl -d "username=test2" -d "password=test" http://localhost:300/v1/signup
+curl -d "username=test2" -d "password=test" http://localhost:300/v2/signup
 {
   "err": "user test2 exists",
   "status": "fail"
@@ -65,7 +67,7 @@ Post
 
 ### 1. Create new post
 ```
-$ curl -d "body=test2" http://localhost:3000/v1/posts
+$ curl -d "body=test2" http://localhost:3000/v2/posts
 {
   "id": "237318ed-0c51-4c0a-9be8-2904d3458ce8",
   "body": "test2",
@@ -97,7 +99,7 @@ $ curl -d "body=test2" http://localhost:3000/v1/posts
 
 ### 2. Read post
 ```
-$ curl http://localhost:3000/v1/posts/237318ed-0c51-4c0a-9be8-2904d3458ce8
+$ curl http://localhost:3000/v2/posts/237318ed-0c51-4c0a-9be8-2904d3458ce8
 {
   "id": "237318ed-0c51-4c0a-9be8-2904d3458ce8",
   "body": "test2",
@@ -129,25 +131,25 @@ $ curl http://localhost:3000/v1/posts/237318ed-0c51-4c0a-9be8-2904d3458ce8
 
 ### 3. Update post
 ```
-$ curl -d "body=test" -X PATCH http://localhost:3000/v1/posts/237318ed-0c51-4c0a-9be8-2904d3458ce8
+$ curl -d "body=test" -X PATCH http://localhost:3000/v2/posts/237318ed-0c51-4c0a-9be8-2904d3458ce8
 {}
 ```
 
 ### 4. Delete post
 ```
-$ curl -X DELETE http://localhost:3000/v1/posts/237318ed-0c51-4c0a-9be8-2904d3458ce8
+$ curl -X DELETE http://localhost:3000/v2/posts/237318ed-0c51-4c0a-9be8-2904d3458ce8
 {}
 ```
 
 ### 5. Like post
 ```
-$ curl -X POST http://localhost:3000/v1/posts/b03fb549-7e49-4c3d-af88-12525ec32984/like
+$ curl -X POST http://localhost:3000/v2/posts/b03fb549-7e49-4c3d-af88-12525ec32984/like
 {}
 ```
 
 ### 6. Unlike post
 ```
-$ curl -X POST http://localhost:3000/v1/posts/b03fb549-7e49-4c3d-af88-12525ec32984/unlike
+$ curl -X POST http://localhost:3000/v2/posts/b03fb549-7e49-4c3d-af88-12525ec32984/unlike
 {}
 ```
 
@@ -156,7 +158,7 @@ Comments
 
 ### 1. Add new comment
 ```
-$ curl -d "postId=b03fb549-7e49-4c3d-af88-12525ec32984" -d "body=comment" http://localhost:3000/v1/comments
+$ curl -d "postId=b03fb549-7e49-4c3d-af88-12525ec32984" -d "body=comment" http://localhost:3000/v2/comments
 {
   "id": "c2ce761f-6147-4c1d-b0ad-2c14c89292a1",
   "body": "comment",
@@ -176,13 +178,13 @@ $ curl -d "postId=b03fb549-7e49-4c3d-af88-12525ec32984" -d "body=comment" http:/
 
 ### 2. Update comment
 ```
-$ curl -X PATCH -d "body=test" http://localhost:3000/v1/comments/984a2f8f-c0e8-4b15-8f4e-e74d353210fc
+$ curl -X PATCH -d "body=test" http://localhost:3000/v2/comments/984a2f8f-c0e8-4b15-8f4e-e74d353210fc
 {}
 ```
 
 ### 3. Delete comment
 ```
-$ curl -X DELETE http://localhost:3000/v1/comments/984a2f8f-c0e8-4b15-8f4e-e74d353210fc
+$ curl -X DELETE http://localhost:3000/v2/comments/984a2f8f-c0e8-4b15-8f4e-e74d353210fc
 {}
 ```
 
@@ -191,7 +193,7 @@ Timeline
 
 ### 1. Get user timeline
 ```
-$ curl http://localhost:3000/v1/timeline/anonymous
+$ curl http://localhost:3000/v2/timeline/anonymous
 {
   "id": "0f8320aa-a31a-4edc-9bab-3643fd92c1ef",
   "name": "Posts",
@@ -297,7 +299,7 @@ $ curl http://localhost:3000/v1/timeline/anonymous
 
 ### 2. Get River of News
 
-``` $ curl https://localhost:30000/v1/timeline
+``` $ curl https://localhost:30000/v2/timeline
 {
   "name": "River of news",
   "id": "cf661652-1256-46a6-a779-f97eac56165f",
@@ -443,7 +445,7 @@ $ curl http://localhost:3000/v1/timeline/anonymous
 
 ### 3. List of subscribers to a timeline
 ```
-$ curl http://localhost:3000/v1/timeline/0f8320aa-a31a-4edc-9b-3643fd92c1ef/subscribers
+$ curl http://localhost:3000/v2/timeline/0f8320aa-a31a-4edc-9b-3643fd92c1ef/subscribers
 [
   {
     "id": "fa7d253f-7a70-452f-924b-bda7953a5321",
@@ -458,7 +460,7 @@ $ curl http://localhost:3000/v1/timeline/0f8320aa-a31a-4edc-9b-3643fd92c1ef/subs
 
 ### 4. Subscribe to a timeline
 ```
-curl -X POST http://localhost:3000/v1/timeline/e959db46-c2a5-4fee-95be-5f0aed0134a9/subscribe
+curl -X POST http://localhost:3000/v2/timeline/e959db46-c2a5-4fee-95be-5f0aed0134a9/subscribe
 {
   "err": null,
   "status": "success"
@@ -467,7 +469,7 @@ curl -X POST http://localhost:3000/v1/timeline/e959db46-c2a5-4fee-95be-5f0aed013
 
 ### 5. Unsubscribe to a timeline
 ```
-curl -X POST http://localhost:3000/v1/timeline/e959db46-c2a5-4fee-95be-5f0aed0134a9/unsubscribe
+curl -X POST http://localhost:3000/v2/timeline/e959db46-c2a5-4fee-95be-5f0aed0134a9/unsubscribe
 {
   "err": null,
   "status": "success"
@@ -479,7 +481,7 @@ Users and groups
 
 ### 1. Get current user info
 ```
-$ curl http://localhost:3000/v1/whoami
+$ curl http://localhost:3000/v2/whoami
 {
   "id": "0b1bd0dc-9f10-4002-bcff-3cc7e6e8c02e",
   "username": "anonymous",
@@ -493,7 +495,7 @@ $ curl http://localhost:3000/v1/whoami
 
 ### 2. Get user info
 ```
-$ curl http://localhost:3000/v1/users/0b1bd0dc-9f10-4002-bcff-cc7e6e8c02e
+$ curl http://localhost:3000/v2/users/0b1bd0dc-9f10-4002-bcff-cc7e6e8c02e
 {
   "id": "0b1bd0dc-9f10-4002-bcff-3cc7e6e8c02e",
   "username": "anonymous",
@@ -507,7 +509,7 @@ $ curl http://localhost:3000/v1/users/0b1bd0dc-9f10-4002-bcff-cc7e6e8c02e
 
 ### 3. Get user subscriptions
 ```
-$ curl http://localhost:3000/v1/users/anonymous/subscriptions
+$ curl http://localhost:3000/v2/users/anonymous/subscriptions
 [
   {
     "id": "e959db46-c2a5-4fee-95be-5f0aed0134a9",
@@ -553,7 +555,7 @@ $ curl http://localhost:3000/v1/users/anonymous/subscriptions
 
 ### 4. Get user's subscribers
 ```
-$ curl http://localhost:3000/v1/users/anonymous/subscribers
+$ curl http://localhost:3000/v2/users/anonymous/subscribers
 {
   "subscribers": [
     {
@@ -569,7 +571,7 @@ $ curl http://localhost:3000/v1/users/anonymous/subscribers
 
 ### 5. Unsubscribe user from a user or a group
 ```
-$ curl -X DELETE http://localhost:3000/v1/users/anonymous/subscribers/fa7d253f-7a70-452f-924b-bda7953a5321
+$ curl -X DELETE http://localhost:3000/v2/users/anonymous/subscribers/fa7d253f-7a70-452f-924b-bda7953a5321
 {
   "err": null,
   "status": "success"
@@ -578,7 +580,7 @@ $ curl -X DELETE http://localhost:3000/v1/users/anonymous/subscribers/fa7d253f-7
 
 ### 6. Give user group admin righs
 ```
-$ curl -X POST http://localhost:3000/v1/users/group/subscribers/fa7d253f-7a70-452f-924b-bda7953a5321/admin
+$ curl -X POST http://localhost:3000/v2/users/group/subscribers/fa7d253f-7a70-452f-924b-bda7953a5321/admin
 {
   "err": null,
   "status": "success"
@@ -587,7 +589,7 @@ $ curl -X POST http://localhost:3000/v1/users/group/subscribers/fa7d253f-7a70-45
 
 ### 7. Remove admin rights
 ```
-$ curl -X POST http://localhost:3000/v1/users/group/subscribers/fa7d253f-7a70-452f-924b-bda7953a5321/unadmin
+$ curl -X POST http://localhost:3000/v2/users/group/subscribers/fa7d253f-7a70-452f-924b-bda7953a5321/unadmin
 {
   "err": null,
   "status": "success"
@@ -596,7 +598,7 @@ $ curl -X POST http://localhost:3000/v1/users/group/subscribers/fa7d253f-7a70-45
 
 ### 8. Delete group (users for the time being are permanent)
 ```
-$ curl -X DELETE http://localhost:3000/v1/users/2f4d64f5-5c3a-4dfd-8a16-fd894e9aa9a5
+$ curl -X DELETE http://localhost:3000/v2/users/2f4d64f5-5c3a-4dfd-8a16-fd894e9aa9a5
 {
   "err": null,
   "status": "success"
@@ -605,7 +607,7 @@ $ curl -X DELETE http://localhost:3000/v1/users/2f4d64f5-5c3a-4dfd-8a16-fd894e9a
 
 ### 9. Update user info
 ```
-$ curl -X PATCH -d "params[email]=test@example.com" -d "params[screenName]=newTest" -d "params[receiveEmails]=1" -d "params[rss[]]=http://rss" -d "params[userId]=fa7d253f-7a70-452f-924b-bda7953a5321" http://localhost:3000/v1/users
+$ curl -X PATCH -d "params[email]=test@example.com" -d "params[screenName]=newTest" -d "params[receiveEmails]=1" -d "params[rss[]]=http://rss" -d "params[userId]=fa7d253f-7a70-452f-924b-bda7953a5321" http://localhost:3000/v2/users
 {
   "id": "fa7d253f-7a70-452f-924b-bda7953a5321",
   "username": "test",
@@ -626,7 +628,7 @@ Stats
 
 ### 1. Get top users who likes more than other
 ```
-$ curl http://localhost:3000/v1/top/likes
+$ curl http://localhost:3000/v2/top/likes
 [
   {
     "id": "fa7d253f-7a70-452f-924b-bda7953a5321",
@@ -656,7 +658,7 @@ Tags
 
 ### 1. Get tags sorted by frequency
 ```
-$ curl http://localhost:3000/v1/tags
+$ curl http://localhost:3000/v2/tags
 [
   "#world",
   "#hello"
@@ -668,7 +670,7 @@ Search
 
 ### 1. Simple search by a keyword
 ```
-$ curl http://localhost:3000/v1/search/hel
+$ curl http://localhost:3000/v2/search/hel
 {
   "posts": [
     {
