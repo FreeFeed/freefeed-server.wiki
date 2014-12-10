@@ -299,7 +299,8 @@ $ curl http://localhost:3000/v2/timeline/anonymous
 
 ### 2. Get River of News
 
-``` $ curl https://localhost:30000/v2/timeline
+``` 
+$ curl https://localhost:30000/v2/timeline
 {
   "name": "River of news",
   "id": "cf661652-1256-46a6-a779-f97eac56165f",
@@ -442,6 +443,7 @@ $ curl http://localhost:3000/v2/timeline/anonymous
   },
   "postsTimelineId": "0198807f-aa3c-4d75-a80e-d576bae3abdf"
 }
+```
 
 ### 3. List of subscribers to a timeline
 ```
