@@ -7,8 +7,14 @@ upstream app_pepyatka {
 }
 
 server {
-    listen 0.0.0.0:80;
-    server_name pepyatka.com pepyatka;
+    listen         80;
+    server_name    api.pepyatka.com;
+    return         301 https://$server_name$request_uri;
+}
+
+server {
+    listen 0.0.0.0:443;
+    server_name api.pepyatka.com apipepyatka;
     access_log /var/log/nginx/pepyatka.log;
 
     gzip on;
@@ -19,6 +25,10 @@ server {
     gzip_buffers 16 8k;
 
     gzip_types text/plain text/css application/json application/x-javascript text/xml application/xml application/xml+rss text/javascript;
+
+    ssl on;
+    ssl_certificate /etc/nginx/ssl/api.pepyatka.crt;
+    ssl_certificate_key /etc/nginx/ssl/api.pepyatka.key;
 
     location ~ ^/(images/|img/|javascript/|js/|css/|stylesheets/|flash/|media/|static/|files/\
 |robots.txt|humans.txt|favicon.ico) {
