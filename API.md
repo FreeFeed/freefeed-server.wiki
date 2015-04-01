@@ -2,52 +2,46 @@ For API examples you can follow [this page](https://github.com/epicmonkey/pepyat
 
 ### Timeline
 - GET /v1/timeline/:username - returns all posts from user <username>
-- GET /v1/timeline/everyone - returns all posts from everyone
-- GET /v1/timeline - returns river of news for auth user
-- POST /v1/timeline/:timelineId/subscribe
-- POST /v1/timeline/:timelineId/unsubscribe
-- GET /v1/timeline/:timelineId/subcribers
+- GET /v1/timeline/:username/likes - returns all posts that user <username> has liked
+- GET /v1/timeline/:username/comments - returns all posts that user <username> has commented on
+- GET /v1/timeline/home - returns river of news for auth user
+- GET /v1/timeline/filter/discussions - returns likes and comments timelines
 
 ### Posts
 - GET /v1/posts/:postId
 - DELETE /v1/posts/:postId
-- PATCH /v1/posts/:postId
-- GET /v1/posts/:postId/comments # not implemented yet
-- GET /v1/posts/:postId/likes # not implemented yet
+- PUT /v1/posts/:postId
 - POST /v1/posts
 - POST /v1/posts/:postId/like
 - POST /v1/posts/:postId/unlike
+- POST /v1/posts/:postId/hide
+- POST /v1/posts/:postId/unhide
 
 ### Comments
 - POST /v1/comments
 - DELETE /v1/comments/:commentId
 - PATCH /v1/comments/:commentId
 
-### Users and groups
-- GET /v1/users/:userId
+### Session
+- POST /v1/session - sign in
+
+### Users
 - GET /v1/users/:username/subscriptions
+- GET /v1/users/whoami - returns current user
 - GET /v1/users/:username/subscribers - returns Posts timeline subscribers
-- DELETE /v1/users/:username/subscribers/:userId - unsubscribe :userId from :username
-- POST /v1/users/:username/subscribers/:userId/admin - add admin rights for :userId to administrate :username
-- POST /v1/users/:username/subscribers/:userId/unadmin - remove admin rights from :userId to administrate :username
-- POST /v1/users # it's a dup of sign up
-- DELETE /v1/users/:userId
-- GET /v1/users/:userId/feedinfo # dup of first method
-- PATCH /v1/users/:userId
+- GET /v1/users/:username/subscriptions - returns Posts timeline subscribers
+- PUT /v1/users/:userId - update user
+- PUT /v1/users/updatePassword - update user's password
+- PUT /v1/users/:username/subscribe - subscribe to user <username>
+- PUT /v1/users/:username/unsubscribe - unsubscribe to user <username>
 
-### Statistics
-- GET /v1/top/:category - returns an array of users with the highest
-  statistics in a category. Category could be one of { "posts",
-  "likes", "discussions", "subscriptions", "subscribers" }
+### Groups
+- POST /v1/groups - create group
+- POST /v1/groups/:group/subscribers/:username/admin - make <username> admin
+- POST /v1/groups/:group/subscribers/:username/unadmin - remove admin privileges from <username> 
 
-### Tags
-- GET /v1/tags - returns list of tags sorted by frequency
-
-### Others
-- GET /v1/whoami - returns current user info
-
-SEARCH API
-----------
+SEARCH API (master branch only)
+-------------------------------
 
 - GET /v1/search/:query - returns all posts which equals query.
 
