@@ -1,3 +1,5 @@
+# THIS SECTION IS OUTDATED AND VALID ONLY FOR MASTER BRANCH
+
 1. Update /etc/nsswitch:
 2. Add realm to /etc/krb.conf
 3. Update samba config
