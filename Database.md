@@ -3,7 +3,7 @@ Pepyatka uses Redis key-value storage as a database:
 ```
 username:<username>:uid
 
-type is a enum of set of { "user", "group" } # not implemented yet
+type is a enum of set of { "user", "group" }
 
 user:<userId> { username, hashedPassword, salt, createdAt, updatedAt, type }
 user:<userId>:timelines { RiverOfNews, Posts, Likes, Comments, DirectMessages, [name*] }
