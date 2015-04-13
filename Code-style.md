@@ -10,6 +10,7 @@
      * Eliminating end of line whitespace
      * Eliminating blank line whitespace
      * Double quotes are preferable
+     * No semicolons. Semicolons are cancer of javascript
 
 1. Beautiful syntax
 
