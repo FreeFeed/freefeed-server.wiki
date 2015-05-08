@@ -1,4 +1,4 @@
-Running pepyatka-server as docker container
+Running pepyatka-server in docker container
 -------------------------------------------
     docker build -t pepyatka-server .
     docker run -d -p 6379:6379 --name redis redis
