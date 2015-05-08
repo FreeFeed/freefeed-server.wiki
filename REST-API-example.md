@@ -57,7 +57,7 @@ $ curl -d "username=test" -d "password=test" http://localhost:3000/v2/signup
 
 #### 1. Failure
 ```
-curl -d "username=test2" -d "password=test" http://localhost:300/v2/signup
+curl -d "username=test2" -d "password=test" http://localhost:3000/v2/signup
 {
   "err": "user test2 exists",
   "status": "fail"
