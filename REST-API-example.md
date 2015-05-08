@@ -302,7 +302,7 @@ $ curl http://localhost:3000/v2/timeline/anonymous
 ### 2. Get River of News
 
 ``` 
-$ curl https://localhost:30000/v2/timeline
+$ curl https://localhost:3000/v2/timeline
 {
   "name": "River of news",
   "id": "cf661652-1256-46a6-a779-f97eac56165f",
