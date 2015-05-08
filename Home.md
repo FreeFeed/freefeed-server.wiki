@@ -13,6 +13,7 @@ Find out more
 1. [REST API by examples](https://github.com/pepyatka/pepyatka-server/wiki/REST-API-example)
 1. [NTLM support](https://github.com/pepyatka/pepyatka-server/wiki/NTLM-support)
 1. [How to profile](https://github.com/pepyatka/pepyatka-server/wiki/How-to-profile)
+1. [Running pepyatka-server in docker container](https://github.com/pepyatka/pepyatka-server/wiki/Pepyatka-in-docker-container)
 
 Contribute
 ----------
