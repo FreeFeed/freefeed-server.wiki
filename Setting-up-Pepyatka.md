@@ -3,6 +3,7 @@ Prerequisites
 
 - Install redis
 - Install graphicsmagick (ensure jpeg and png flags are set)
+- Install nvm
 - Install nodejs
 - Install graphicsmagick library
 
