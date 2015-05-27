@@ -13,3 +13,8 @@ Configuration
 - Install dependencies: `npm install`
 - Check there are no broken tests: `npm test`
 - Run server: `node ./index.js`
+
+Production
+----------
+
+For the production environment you could use [ansible project](https://github.com/pepyatka/pepyatka-ansible) to automate deployment.
