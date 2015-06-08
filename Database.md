@@ -7,6 +7,7 @@ user:<userId> { username, screenName, hashedPassword, email, isPrivate, createdA
 user:<userId>:timelines { RiverOfNews, Posts, Likes, Comments, MyDiscussions }
 user:<userId>:administrators { <userId>:<timestamp> } # not implemented yet
 user:<userId>:subscriptions ( <timelineId>:<timestamp> )
+user:<userId>:bans ( <userId>:<timestamp> )
 
 timeline:<timelineId> { name, userId }
 timeline:<timelineId>:posts ( <postId>:<timestamp> )
