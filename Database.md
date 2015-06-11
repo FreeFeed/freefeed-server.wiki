@@ -18,7 +18,7 @@ post:<postId>:comments [ <commentId> ]
 post:<postId>:attachments [ <attachmentId> ]
 post:<postId>:timelines ( <timelineId> )
 post:<postId>:likes ( <userId>:<timestamp> )
-post:<postId>:postedTo ( <timelineId> )
+post:<postId>:to ( <timelineId> )
 
 comment:<commentId> { body, createdAt, updatedAt, createdBy, userId, postId }
 
