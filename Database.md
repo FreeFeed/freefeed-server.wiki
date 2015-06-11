@@ -2,6 +2,7 @@ Pepyatka uses Redis key-value storage as a database:
 
 ```
 username:<username>:uid
+email:<email>:uid
 
 user:<userId> { username, screenName, hashedPassword, email, isPrivate, createdAt, updatedAt, type }
 user:<userId>:timelines { RiverOfNews, Posts, Likes, Comments, MyDiscussions }
