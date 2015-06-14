@@ -1,5 +1,8 @@
 For API examples you can follow [this page](https://github.com/epicmonkey/pepyatka/wiki/REST-API-example).
 
+### Attachments
+- POST /v1/attachments - upload attachment
+
 ### Timeline
 - GET /v1/timeline/:username - returns all posts from user <username>
 - GET /v1/timeline/:username/likes - returns all posts that user <username> has liked
@@ -20,17 +23,21 @@ For API examples you can follow [this page](https://github.com/epicmonkey/pepyat
 ### Comments
 - POST /v1/comments
 - DELETE /v1/comments/:commentId
-- PATCH /v1/comments/:commentId
+- PUT /v1/comments/:commentId
 
 ### Session
 - POST /v1/session - sign in
 
 ### Users
-- GET /v1/users/:username/subscriptions
+- POST /v1/users - create a user
+- POST /v1/users/updateProfilePicture - upload profile picture
+- GET /v1/users/:username
 - GET /v1/users/whoami - returns current user
 - GET /v1/users/:username/subscribers - returns Posts timeline subscribers
 - GET /v1/users/:username/subscriptions - returns Posts timeline subscribers
 - PUT /v1/users/:userId - update user
+- POST /v1/users/:username/ban
+- POST /v1/users/:username/unban
 - PUT /v1/users/updatePassword - update user's password
 - PUT /v1/users/:username/subscribe - subscribe to user <username>
 - PUT /v1/users/:username/unsubscribe - unsubscribe to user <username>
@@ -38,7 +45,12 @@ For API examples you can follow [this page](https://github.com/epicmonkey/pepyat
 ### Groups
 - POST /v1/groups - create group
 - POST /v1/groups/:group/subscribers/:username/admin - make <username> admin
-- POST /v1/groups/:group/subscribers/:username/unadmin - remove admin privileges from <username> 
+- POST /v1/groups/:group/subscribers/:username/unadmin - remove admin privileges from <username>
+- POST /v1/groups/:groupName/updateProfilePicture - upload group avatar 
+
+### Passwords
+- POST /v1/passwords - request reset password
+- POST /v1/passwords/:resetPasswordToken - reset password
 
 SEARCH API (master branch only)
 -------------------------------
