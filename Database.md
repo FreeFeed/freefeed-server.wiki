@@ -5,7 +5,7 @@ username:<username>:uid
 email:<email>:uid
 
 user:<userId> { username, screenName, hashedPassword, email, isPrivate, createdAt, updatedAt, type }
-user:<userId>:timelines { RiverOfNews, Posts, Likes, Comments, MyDiscussions }
+user:<userId>:timelines { RiverOfNews, Posts, Likes, Comments, MyDiscussions, Directs }
 user:<userId>:administrators { <userId>:<timestamp> } # not implemented yet
 user:<userId>:subscriptions ( <timelineId>:<timestamp> )
 user:<userId>:bans ( <userId>:<timestamp> )
