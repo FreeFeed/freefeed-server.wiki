@@ -6,9 +6,10 @@ email:<email>:uid
 
 user:<userId> { username, screenName, hashedPassword, email, isPrivate, createdAt, updatedAt, type }
 user:<userId>:timelines { RiverOfNews, Posts, Likes, Comments, MyDiscussions, Directs }
-user:<userId>:administrators { <userId>:<timestamp> } # not implemented yet
+user:<userId>:administrators { <userId>:<timestamp> }
 user:<userId>:subscriptions ( <timelineId>:<timestamp> )
 user:<userId>:bans ( <userId>:<timestamp> )
+useR:<userId>:requests ( <userId>:<timestamp> )
 
 timeline:<timelineId> { name, userId }
 timeline:<timelineId>:posts ( <postId>:<timestamp> )
@@ -23,7 +24,7 @@ post:<postId>:to ( <timelineId> )
 
 comment:<commentId> { body, createdAt, updatedAt, createdBy, userId, postId }
 
-attachment:<attachmentId> { fileName, fileSize, mimeType, fileExtension, noThumbnail, userId, postId, createdAt, updatedAt }
+attachment:<attachmentId> { fileName, fileSize, mimeType, mediaType, fileExtension, noThumbnail, userId, postId, createdAt, updatedAt }
 
 stats:<userId> { posts, likes, discussions, subscribers, subscriptions }
 stats:posts { <userId>:<posts> }
