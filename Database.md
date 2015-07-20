@@ -9,7 +9,8 @@ user:<userId>:timelines { RiverOfNews, Posts, Likes, Comments, MyDiscussions, Di
 user:<userId>:administrators { <userId>:<timestamp> }
 user:<userId>:subscriptions ( <timelineId>:<timestamp> )
 user:<userId>:bans ( <userId>:<timestamp> )
-useR:<userId>:requests ( <userId>:<timestamp> )
+user:<userId>:requests ( <userId>:<timestamp> )
+user:<userId>:pending ( <userId>:<timestamp> )
 
 timeline:<timelineId> { name, userId }
 timeline:<timelineId>:posts ( <postId>:<timestamp> )
