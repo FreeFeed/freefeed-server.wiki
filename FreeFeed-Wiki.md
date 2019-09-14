@@ -39,6 +39,6 @@ The frontend is built with React.
 
 There are several other groups that share the same legacy:
 
-- [[ https://mokum.place/ | Mokum.place ]]
+- "Mokum.place":https://mokum.place/
 
-- [[ http://www.frenf.it/earlyadopters/ | Frenf.it ]]
+- "Frenf.it":http://www.frenf.it/earlyadopters/
