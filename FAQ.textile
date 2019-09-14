@@ -28,7 +28,7 @@ h1. FreeFeed FAQ
 
 **Q:** How can I become a volunteer or a developer?
 
-**A:** Write an email to "freefeed.net@gmail.com":mailto:freefeed.net@gmail.com with the subject ‘I want to be a FreeFeed volunteer.’ Include a short description of your skills, and how you think you can help. Also, you can turn to the "https://freefeed.net/ffdev":https://freefeed.net/ffdev group, where you can ask questions on technologies used here or ask for access to the project’s Slack chat. 
+**A:** Write an email to "freefeed.net@gmail.com":mailto:freefeed.net@gmail.com with the subject ‘I want to be a FreeFeed volunteer.’ Include a short description of your skills, and how you think you can help. Also, you can turn to the "https://freefeed.net/ffdev":https://freefeed.net/ffdev group, where you can ask questions on technologies used here or ask for access to the project’s "Slack chat":https://freefeed.slack.com. 
 
 Last but not least, you can make a pull request: the server is at "github.com/FreeFeed/freefeed-server":https://github.com/FreeFeed/freefeed-server, the front end is at "github.com/FreeFeed/freefeed-react-client":https://github.com/FreeFeed/freefeed-react-client, all the rest is at "FreeFeed Wiki":https://github.com/FreeFeed/freefeed-server/wiki/FreeFeed-Wiki.
 
