@@ -134,7 +134,9 @@ h2. About Non-profit and Supervisory Board
 
 **Q:** What is Non-profit?
 
-**A:** It is an Estonian-based non-commercial organization managing FreeFeed’s development. You can find its Articles of Association "here":https://www.dropbox.com/s/wvff3n7zac4vao0/AoE%20freefeed.net%20v2.pdf?dl=0. The Non-profit has a Management Board comprised of Managing Director (MD) "https://freefeed.net/dsumin":https://freefeed.net/dsumin and Chief Technical Officer (CTO) "https://freefeed.net/indeyets":https://freefeed.net/indeyets.
+**A:** It is an Estonian-based non-commercial organization managing FreeFeed’s development. You can find its Articles of Association "here":https://www.dropbox.com/s/wvff3n7zac4vao0/AoE%20freefeed.net%20v2.pdf?dl=0. 
+
+The Non-profit has a Management Board comprised of Managing Director (MD) "https://freefeed.net/dsumin":https://freefeed.net/dsumin and Chief Technical Officer (CTO) "https://freefeed.net/indeyets":https://freefeed.net/indeyets.
 
 ---
 
