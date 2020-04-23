@@ -17,9 +17,9 @@ By default _all_ text terms in query will be searched (AND operator is implied).
 
 General rule: in any operator you can omit dash symbol (if present) and the 's suffix of the plural word form. For example the `in-comments:` operator can also be written as `incomments:` or `incomment:`.
 
-Some operators takes user name as an arguments. In such operators you can use a special user name, `me` that means you, the current signed in user. The `cat from:me` query will find the "cat" word in all posts and comments of the current user.
+Some operators take user names as arguments. For such operators you can use a special user name, `me` that means you, the current signed in user. The `cat from:me` query will find the "cat" word in all posts and comments of the current user.
 
-### Full operators list
+### List of operators
 
 * in-body:
 * in-comments:
@@ -37,35 +37,35 @@ Some operators takes user name as an arguments. In such operators you can use a 
 
 By default, the search is performed both in post and comment bodies. The following operators changes this behavior.
 
-**in-body:** — starting from this operator the search will be performed only in the post bodies. 
+**in-body:** — starting from this operator the search will be performed in post bodies only. 
 
-Example: `cat in-body: mouse` — the "cat" will be searched in posts and comments but the "mouse" will be searched only in post bodies. Note that there's a space after a colon because "in-body:" is a separate operator here.
+Example: `cat in-body: mouse` — the "cat" will be searched in posts and comments but the "mouse" will be searched in post bodies only. Note that there's a space after a colon because "in-body:" is a separate operator here.
 
 **in-comments:** — starting from this operator the search will be performed only in the comment bodies.
 
-Example: `in-comments: mouse` — the "mouse" will be searched only in comment bodies.
+Example: `in-comments: mouse` — the "mouse" will be searched in comments only (and not in posts bodies).
 
-The global search scope operators swithces search scope from itself to the end of the query or to the other global scope operator. 
+The global search scope operators switches the search scope from itself to the end of the query or to the other global scope operator. 
 
 ### Local search scope
 
-Local search scope operator are like global ones but without switching the global search scope.
+Local search scope operators are similar to global ones, but without switching the global search scope.
 
-**in-body:word1,word2** or **in-body:"quoted text"** will search _any_ of word1, word2 or the "quoted text" in post body but will not change the global query scope. Note that there is no space after a colon.
+**in-body:word1,word2** or **in-body:"quoted text"** will search _any_ of word1, word2 or the "quoted text" in post body but will not change the global query scope. Note that there is no space after the colon.
 
 **in-comments:word1,word2** or **in-comments:"quoted text"** do the same for comments.
 
-Example: `cat in-body:mouse dog` — the "cat" and "dog" will be searched in post and comments but the "mouse" will be searched only in posts.
+Example: `cat in-body:mouse dog` — the "cat" and "dog" will be searched in posts and comments, but the "mouse" will be searched in posts only.
 
 ### Posts filtering
 
-**from:user1,user2** limits search to posts authored by user1 or user2. The `from:alice cat` query will search "cat" in posts authored by Alice _and in any their comments_ (not only in Alice's comments').
+**from:user1,user2** limits search to posts written by user1 or user2. The `from:alice cat` query will search "cat" in posts written by Alice _and in any their comments_ (not only in Alice's comments').
 
 **in:user1,group2** limits search to posts published in user1 or group2 feeds.
 
 `cat in:cats` will find all post with the "cat" word in the @cats group.
 
-`cat in:cats from:alice` will find all post with the "cat" word authored by Alice in the @cats group.
+`cat in:cats from:alice` will find all post with the "cat" word written by Alice in the @cats group.
 
 `cat in:cats,alice` will find all post with the "cat" word posted to the Alice's own feed OR to the @cats group.
 
@@ -73,7 +73,7 @@ Example: `cat in-body:mouse dog` — the "cat" and "dog" will be searched in pos
 
 The "in:" operator has the "group:" alias, it left for compatibility.
 
-**in-my:feed1,feed2** limit search to the current user's personal feeds. The personal feed names are: "saves", "directs", "discussions" and "friends". You can omit the 's suffix in these names. The "friends" feed means all feeds of users and groups current user subscribed to.
+**in-my:feed1,feed2** limit search to the current user's personal feeds. The personal feed names are: "saves", "directs", "discussions" and "friends". You can omit the 's suffix in these names. The "friends" feed means all feeds of users and groups the current user is subscribed to.
 
 `cat in-my:saves` will find all post with the "cat" word in my Saves feed.
 
@@ -85,12 +85,12 @@ The "in:" operator has the "group:" alias, it left for compatibility.
 
 `cat liked-by:alice` will find all posts liked by Alice with the "cat" word.
 
-### Content authorship
+### Content author
 
-**author:user1,user2** performs search only in content from user1 or user2.
+**author:user1,user2** performs search only in content written by user1 or user2.
 
-The "content" is defined by the current search scope. By default it is a post and comment bodies: `cat author:alice` will search the "cat" word in all Alice's posts and comments bodies.
+The "content" is defined by the current search scope. By default it is posts and comments bodies: `cat author:alice` will search the "cat" word in all the posts and comments bodies written by Alice.
 
-`in-body: author:alice cat` will search the "cat" word only in Alice's posts bodies. In this context the 'author:' works in same way as 'from:'.
+`in-body: author:alice cat` will search the "cat" word only in bodies of posts written by Alice. In this context the 'author:' works in same way as 'from:'.
 
-`in-comments: author:alice cat` will search the "cat" word only in Alice's comments bodies.
+`in-comments: author:alice cat` will search the "cat" word in comments written by Alice only.
