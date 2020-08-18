@@ -62,9 +62,7 @@ h2. About users and groups
 
 **Q:** How can I delete my account?
 
-**A:** Send an email to "freefeed.net@gmail.com":mailto:freefeed.net@gmail.com with the subject ‘I want delete my account’. Include your FreeFeed @username. You will receive further instructions by email. 
-
-Please note that all the requests are processed manually and may take up to a few weeks to complete.
+**A:** Open "https://freefeed.net/settings/":https://freefeed.net/settings/ and click the link: "You can delete your account here".
 
 ---
 
