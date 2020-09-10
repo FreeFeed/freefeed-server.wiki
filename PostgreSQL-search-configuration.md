@@ -1,6 +1,6 @@
 This document describes the PostgreSQL search configuration used on freefeed.net.
 
-Unzip files from the [dictionaries archive](../assets/dictionaries.zip) to the Postgres' _tsearch_data_ directory (it may have _/usr/share/postgresql/tsearch_data_ or similar path).
+Unzip files from the [dictionaries archive](./assets/dictionaries.zip) to the Postgres' _tsearch_data_ directory (it may have _/usr/share/postgresql/tsearch_data_ or similar path).
 
 Then execute the following commands:
 
