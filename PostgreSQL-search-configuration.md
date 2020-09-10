@@ -1,5 +1,9 @@
 This document describes the PostgreSQL search configuration used on freefeed.net.
 
+Unzip files from the [dictionaries archive](../assets/dictionaries.zip) to the Postgres' _tsearch_data_ directory (it may have _/usr/share/postgresql/tsearch_data_ or similar path).
+
+Then execute the following commands:
+
 ```sql
 CREATE TEXT SEARCH DICTIONARY public.hunspell_en_us (
     TEMPLATE = ispell,
@@ -35,3 +39,5 @@ ALTER TEXT SEARCH CONFIGURATION public.freefeed_fts
 ALTER TEXT SEARCH CONFIGURATION public.freefeed_fts
   ALTER MAPPING FOR word, hword, hword_part WITH hunspell_ru_ru_aot_e, russian_stem_frf;
 ```
+
+Configure your freefeed-server instance to use 'public.freefeed_fts' as _postgres.textSearchConfigName_.
