@@ -6,7 +6,7 @@ You can put the minus sign (`-`) right before the text term or operator to _excl
 
 ## Text terms
 
-The text term is a word without whitespaces (like `cat`, or `#mouse` or even `http://freefeed.net/`) or a double-quoted string that can include spaces: `"cat mouse"`. Putting text in double quotes tells search engine to search these words in the specific order, **but not in the exact form**.
+The text term is a word without whitespaces (like `cat`, or `#mouse` or even `http://freefeed.net/`) or a double-quoted string that can include spaces: `"cat mouse"`. Putting text in double quotes tells search engine to search these words in the specific order, and in the exact form.
 
 By default _all_ text terms in query will be searched (AND operator is implied). You can use the "pipe" symbol (`|`) to search _any_ of them: `cat | mouse` will find documents with "cat" OR with "mouse". Two important rules about this operator:
 
