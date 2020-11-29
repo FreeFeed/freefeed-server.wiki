@@ -144,7 +144,6 @@ The Non-profit has a Management Board comprised of Managing Director (MD) "https
 
 At the moment Supervisory Board includes: 
   - "https://freefeed.net/clbn":https://freefeed.net/clbn
-  - "https://freefeed.net/govorkaya":https://freefeed.net/govorkaya
   - "https://freefeed.net/kolomeetz":https://freefeed.net/kolomeetz
   - "https://freefeed.net/kukutz":https://freefeed.net/kukutz
   - "https://freefeed.net/lavale":https://freefeed.net/lavale
