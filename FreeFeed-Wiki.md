@@ -22,10 +22,9 @@ The frontend is built with React.
   - FreeFeed frontend: https://github.com/FreeFeed/freefeed-react-client
 
 **Resources**
-  - Unstable branch server: https://george.freefeed.net
   - Stable branch server: https://candy.freefeed.net
   - Development group on FreeFeed: https://freefeed.net/ffdev
-  - FAQ: https://dev.freefeed.net/w/faq
+  - FAQ: https://github.com/FreeFeed/freefeed-server/wiki/FAQ
   - Slack: https://freefeed.slack.com
   - [Specs and screenshots](https://drive.google.com/drive/folders/0Bz4j1b_PJxgBfmtNcXpxdENFSGp2b0J1UWpINFNETjFSOEI2MDNyUU5NQXNCNUN0VU51Q2c?usp=sharing) of FriendFeed.com
 
