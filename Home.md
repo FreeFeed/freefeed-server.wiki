@@ -42,4 +42,4 @@ There are several other groups that share the same legacy:
 - [Frenf.it](http://www.frenf.it/earlyadopters/)
 
 ***
-[Old home (Pepyatka)]
+[Old home page (Pepyatka)](https://github.com/FreeFeed/freefeed-server/wiki/Old-Home-(Pepyatka))
