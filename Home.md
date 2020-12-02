@@ -1,35 +1,45 @@
-Pepyatka is an open source FriendFeed clone. Basically, this is a
-social real-time feed aggregator that allows you to share cute kitty
-photos, coordinate upcoming events, dicuss any other cool stuff on the
-Internet or setup a private Pepyatka instance in your company.
+# FreeFeed Wiki
 
-Find out more
--------------
+FreeFeed is a social network that enables you to discover and discuss the interesting stuff your friends find on the web.
 
-1. [Setting up Pepyatka](https://github.com/pepyatka/pepyatka-server/wiki/Setting-up-Pepyatka)
-1. [Pepyatka on HTTPS](https://github.com/pepyatka/pepyatka-server/wiki/Pepyatka-on-HTTPS)
-1. [Database](https://github.com/pepyatka/pepyatka-server/wiki/Database)
-1. [API](https://github.com/pepyatka/pepyatka-server/wiki/API)
-1. [REST API by examples](https://github.com/pepyatka/pepyatka-server/wiki/REST-API-example)
-1. [NTLM support](https://github.com/pepyatka/pepyatka-server/wiki/NTLM-support)
-1. [How to profile](https://github.com/pepyatka/pepyatka-server/wiki/How-to-profile)
-1. [Running pepyatka-server in docker container](https://github.com/pepyatka/pepyatka-server/wiki/Pepyatka-in-docker-container)
+FreeFeed is being built as a replacement for [FriendFeed](https://en.wikipedia.org/wiki/FriendFeed), the real-time aggregator and social network where "likes" for user generated content were implemented for the first time.
 
-Contribute
-----------
+**[FAQ](https://github.com/FreeFeed/freefeed-server/wiki/FAQ)**
 
-1. [How to contribute](https://github.com/pepyatka/pepyatka-server/wiki/How-to-contribute)
-1. [Code style](https://github.com/pepyatka/pepyatka-server/wiki/Code-style)
-1. [How to report a bug](https://github.com/pepyatka/pepyatka-server/wiki/How-to-report-a-bug)
+FreeFeed is based on [Pepyatka](https://github.com/pepyatka/pepyatka-server/) project.
 
-Releases
---------
+The backend is built with Node.js and PostgreSQL.
 
-1. [Release strategy](https://github.com/pepyatka/pepyatka-server/wiki/Release-strategy)
+The frontend is built with React.
 
-Community
----------
+**Setting up development environment**
+  - Download and install [Vagrant](https://www.vagrantup.com/downloads.html)
+  - Clone FreeFeed Vagrant project: https://github.com/dsumin/freefeed-vagrant
+  - Use `vagrant up` to launch the environment and follow the instructions
 
-1. Mailing-lists: https://groups.google.com/d/forum/pepyatka-dev and https://groups.google.com/d/forum/pepyatka-security
-1. FriendFeed group: http://friendfeed.com/pepyatka
-1. Pepyatka group: http://pepyatka.com/users/pepyatka
+**FreeFeed on GitHub**
+  - FreeFeed backend: https://github.com/FreeFeed/freefeed-server
+  - FreeFeed frontend: https://github.com/FreeFeed/freefeed-react-client
+
+**Resources**
+  - Stable branch server: https://candy.freefeed.net
+  - Development group on FreeFeed: https://freefeed.net/ffdev
+  - FAQ: https://github.com/FreeFeed/freefeed-server/wiki/FAQ
+  - Slack: https://freefeed.slack.com
+  - [Specs and screenshots](https://drive.google.com/drive/folders/0Bz4j1b_PJxgBfmtNcXpxdENFSGp2b0J1UWpINFNETjFSOEI2MDNyUU5NQXNCNUN0VU51Q2c?usp=sharing) of FriendFeed.com
+
+**Alternative frontend versions**
+  - Gamma (https://gamma.freefeed.net)
+    - GitHub: https://github.com/clbn/freefeed-gamma, group: https://gamma.freefeed.net/gamma
+  - Vanilla (https://m.freefeed.net)
+    - GitHub: https://github.com/SiTLar/pyt-vanilla-html, group: https://m.freefeed.net/vanillaweb
+
+[FreeFeed MTU Articles of Incorporation](https://www.dropbox.com/s/wvff3n7zac4vao0/AoE%20freefeed.net%20v2.pdf?dl=0)
+
+There are several other groups that share the same legacy:
+
+- [Mokum.place](https://mokum.place/)
+- [Frenf.it](http://www.frenf.it/earlyadopters/)
+
+***
+[Old home (Pepyatka)]
