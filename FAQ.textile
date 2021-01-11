@@ -146,13 +146,15 @@ The Non-profit has a Management Board comprised of Managing Director (MD) "https
 **A:** It is a group of FreeFeed users (usually ten), elected by the FreeFeed community, who provide independent assessment of the work volunteers and the Board of directors do. They are, so to speak, the Non-profit’s critical mind, or the free press. Supervisory Board disciplines the Board of directors and helps them see things clearly and objectively. You can contact Supervisory Board at "https://freefeed.net/nabsovet":https://freefeed.net/nabsovet. 
 
 At the moment Supervisory Board includes: 
-  - "https://freefeed.net/clbn":https://freefeed.net/clbn
-  - "https://freefeed.net/kolomeetz":https://freefeed.net/kolomeetz
   - "https://freefeed.net/lavale":https://freefeed.net/lavale
   - "https://freefeed.net/mbravo":https://freefeed.net/mbravo
   - "https://freefeed.net/payalnik":https://freefeed.net/payalnik
   - "https://freefeed.net/pozorro":https://freefeed.net/pozorro
   - "https://freefeed.net/prometa":https://freefeed.net/prometa
   - "https://freefeed.net/urbansheep":https://freefeed.net/urbansheep
+  - "https://freefeed.net/eth0":https://freefeed.net/eth0
+  - "https://freefeed.net/marynka":https://freefeed.net/marynka
+  - "https://freefeed.net/dsumin":https://freefeed.net/dsumin
+  - "https://freefeed.net/adworse":https://freefeed.net/adworse
 
 You can read more on Supervisory Board "here":https://docs.google.com/document/d/1NpgmsiQEFNtBpdui2zB43s1VX5z7I4_rPBYPbAdO7fk/edit?usp=sharing.
