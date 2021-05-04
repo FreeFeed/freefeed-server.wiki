@@ -32,7 +32,7 @@ h1. FreeFeed FAQ
 * You can help by creating a bug in the "bug tracker":https://github.com/FreeFeed/freefeed-react-client/issues
 * You can help by making a pull request: the server is at "github.com/FreeFeed/freefeed-server":https://github.com/FreeFeed/freefeed-server, the front end is at "github.com/FreeFeed/freefeed-react-client":https://github.com/FreeFeed/freefeed-react-client
 * You can help by updating our documentation at "FreeFeed Wiki":https://github.com/FreeFeed/freefeed-server/wiki/FreeFeed-Wiki 
-* You can join discussions at "freefeed.net/ffdev":https://freefeed.net/ffdev group or at "Slack chat":https://freefeed.slack.com (you can start in #dev channel). Please send an email to "freefeed.net@gmail.com":mailto:freefeed.net@gmail.com to receive an invite our Slack chat.
+* You can join discussions at "freefeed.net/ffdev":https://freefeed.net/ffdev group or at "Slack chat":https://freefeed.slack.com (you can start in #dev channel). Please send an email to "freefeed.net@gmail.com":mailto:freefeed.net@gmail.com to receive an invite to our Slack chat.
 * If you want to help some other way, please send email to "freefeed.net@gmail.com":mailto:freefeed.net@gmail.com. Include a short description of your skills, and how you think you can help. 
 
 ---
