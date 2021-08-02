@@ -30,6 +30,7 @@ Some operators take user names as arguments. For such operators, you can use a s
 * in-body:
 * in-comments:
 * from:
+* to:
 * author:
 * in:
 * in-my:
@@ -78,6 +79,8 @@ Example: `cat in-body:mouse dog` — the "cat" and "dog" will be searched in pos
 `cat in:cats in:alice` will find all posts with the "cat" word posted to Alice's own feed AND to the @cats group.
 
 The "in:" operator has the "group:" alias, it left for compatibility.
+
+**to:user1,group2** is similar to **in**, but includes directs. `from:alice to:me` will find all directs from Alice to you.
 
 **in-my:feed1,feed2** limit search to the current user's personal feeds. The personal feed names are: "saves", "directs", "discussions" and "friends". You can omit the 's suffix in these names. The "friends" feed means all feeds of users and groups the current user is subscribed to.
 
