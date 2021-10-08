@@ -4,7 +4,7 @@ FreeFeed is a social network that enables you to discover and discuss the intere
 
 FreeFeed is being built as a replacement for [FriendFeed](https://en.wikipedia.org/wiki/FriendFeed), the real-time aggregator and social network where "likes" for user generated content were implemented for the first time.
 
-**[FAQ](https://github.com/FreeFeed/freefeed-server/wiki/FAQ)**
+**[FAQ](https://github.com/FreeFeed/freefeed-server/wiki/FAQ)** and **[FreeFeed tools](https://github.com/FreeFeed/freefeed-server/wiki/FreeFeed-Tools)**
 
 FreeFeed is based on [Pepyatka](https://github.com/pepyatka/pepyatka-server/) project.
 
