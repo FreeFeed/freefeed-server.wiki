@@ -40,6 +40,10 @@ Command line [инструмент](https://github.com/n1313/ff-backup) для �
 
 [Сервис](https://github.com/dreikanter/feeder) для трансляции RSS, ATOM, Reddit, Twitter, YouTube и других лент в FreeFeed. Запросы на трансляцию можно отправлять в группу [@feeder-inbox](https://freefeed.net/feeder-inbox).
 
+## Телеграм бот, для создания постов в FreeFeed и Mokum
+
+[Бот](https://freefeed.net/kkapp/94de6136-5cef-434f-aeec-b47bcacd08f7), который умеет постить от вашего имени в FreeFeed (и, опционально, в Mokum).
+
 ## Надстройка для фидика: быстрое переключение аккаунтов, юзерпики у комментариев и многое другое
 
 [Браузерный юзерскрипт](https://github.com/davidmz/BetterFeed2#betterfeed2), который добавляет некоторые удобства к FreeFeed-у:
