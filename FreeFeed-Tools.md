@@ -36,6 +36,10 @@ Command line [инструмент](https://github.com/n1313/ff-backup) для �
 
 [Инструкция](https://freefeed.net/kukutz/202d029a-7e06-4b8f-b26a-7b41f0fa24a9) о том, как при помощи Integromat настроить трансляцию своей ленты Instagram и Twitter в FreeFeed.
 
+## Сервис для трансляции RSS в FreeFeed
+
+[Сервис](https://github.com/dreikanter/feeder) для трансляции RSS, ATOM, Reddit, Twitter, YouTube и других лент в FreeFeed. Запросы на трансляцию можно отправлять в группу [@feeder-inbox](https://freefeed.net/feeder-inbox).
+
 ## Надстройка для фидика: быстрое переключение аккаунтов, юзерпики у комментариев и многое другое
 
 [Браузерный юзерскрипт](https://github.com/davidmz/BetterFeed2#betterfeed2), который добавляет некоторые удобства к FreeFeed-у:
