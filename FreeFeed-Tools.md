@@ -57,6 +57,10 @@ Command line [инструмент](https://github.com/n1313/ff-backup) для �
 
 Подробнее: [https://github.com/davidmz/BetterFeed2#betterfeed2](https://github.com/davidmz/BetterFeed2#betterfeed2)
 
+## Статистика о вашем взаимодействии с другими пользователями
+
+Сервис [FreeFeed Friend Finder](https://n1313.ru/ffff/) показывает список пользователей, которые чаще всего лайкают и комментируют ваши посты, а так список пользователей, посты которых вы чаще всего лайкаете и комментируете. В списках отмечены пользователи, на которых вы еще не подписаны.
+
 ***
 
 **WIP**, based on [https://freefeed.net/dsumin/285a3058-0e9c-4a5e-b018-cdd213368edd](https://freefeed.net/dsumin/285a3058-0e9c-4a5e-b018-cdd213368edd)
