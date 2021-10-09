@@ -32,6 +32,10 @@ Command line [инструмент](https://github.com/n1313/ff-backup) для �
 
 Подробнее: [https://freefeed.net/unsubscribebot/59733bd4-026b-4fbf-ac77-5eea040bf355](https://freefeed.net/unsubscribebot/59733bd4-026b-4fbf-ac77-5eea040bf355) 
 
+## Настройка трансляции из instagram и twitter в FreeFeed
+
+[Инструкция](https://freefeed.net/kukutz/202d029a-7e06-4b8f-b26a-7b41f0fa24a9) о том, как при помощи Integromat настроить трансляцию своей ленты Instagram и Twitter в FreeFeed.
+
 ## Надстройка для фидика: быстрое переключение аккаунтов, юзерпики у комментариев и многое другое
 
 [Браузерный юзерскрипт](https://github.com/davidmz/BetterFeed2#betterfeed2), который добавляет некоторые удобства к FreeFeed-у:
