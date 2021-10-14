@@ -51,9 +51,9 @@ Command line [инструмент](https://github.com/n1313/ff-backup) для �
 
 Подробнее: [https://freefeed.net/remindmebot/ee857cde-7fe4-40b3-99c6-068cc0c703d5](https://freefeed.net/remindmebot/ee857cde-7fe4-40b3-99c6-068cc0c703d5)
 
-### Телеграм бот, который рассказывает об отписавшихся от вас пользователях
+### Бот, который рассказывает об отписавшихся от вас пользователях
 
-Бот, который будет присылать вам директы, когда от вас отписывается кто-то из ваших подписчиков.
+[Бот](https://freefeed.net/unsubscribebot/59733bd4-026b-4fbf-ac77-5eea040bf355), который будет присылать вам директы, когда от вас отписывается кто-то из ваших подписчиков.
 
 Подробнее: [https://freefeed.net/unsubscribebot/59733bd4-026b-4fbf-ac77-5eea040bf355](https://freefeed.net/unsubscribebot/59733bd4-026b-4fbf-ac77-5eea040bf355) 
 
