@@ -97,7 +97,8 @@ Command line [инструмент](https://github.com/n1313/ff-backup) для �
 
 ### Тема без горизонтальных разделителей
 
-[CSS тема](https://userstyles.org/styles/176154/freefeed-no-bars) для FreeFeed, которая прячет горизонтальные разделители.
+[CSS тема](https://userstyles.org/styles/176154/freefeed-no-bars) для FreeFeed, которая прячет 
+[горизонтальные разделители](https://freefeed.net/davidmz/ff8a5da2-22c1-4c6a-b6f4-a70b2c6abe1c).
 
 
 ***
