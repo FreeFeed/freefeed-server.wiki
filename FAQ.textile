@@ -10,7 +10,7 @@ h1. FreeFeed FAQ
 
 **Q:** Where did it come from?
 
-**A:** It is a clone of "FriendFeed.com":https://en.wikipedia.org/wiki/FriendFeed, the most advanced social network of 2007-2012, where ‘like’ feature was first conceived and implemented. Facebook bought FriendFeed in 2009, and closed it in 2015. By that time FriendFeed had formed a community of devoted users who found great meaning in the social network and all the various ways they used it in. When FriendFeed was closed, this community tried to stick together and create the internet platform for themselves.
+**A:** It is a clone of "FriendFeed.com":https://en.wikipedia.org/wiki/FriendFeed, the most advanced social network of 2007-2012, where ‘like’ as a feature was first conceived and implemented. Facebook bought FriendFeed in 2009, and closed it in 2015. By that time FriendFeed had formed a community of devoted users who found great meaning in the social network and all the various ways they used it in. When FriendFeed was closed, this community tried to stick together and create the internet platform for themselves.
 
 ---
 
@@ -30,7 +30,7 @@ h1. FreeFeed FAQ
 
 **A:** We’re constantly looking for volunteers of various specialties, come join us.
 * You can help by creating a bug in the "bug tracker":https://github.com/FreeFeed/freefeed-react-client/issues
-* You can help by making a pull request: the server is at "github.com/FreeFeed/freefeed-server":https://github.com/FreeFeed/freefeed-server, the front end is at "github.com/FreeFeed/freefeed-react-client":https://github.com/FreeFeed/freefeed-react-client
+* You can help by writing code: the server is at "github.com/FreeFeed/freefeed-server":https://github.com/FreeFeed/freefeed-server, the front end is at "github.com/FreeFeed/freefeed-react-client":https://github.com/FreeFeed/freefeed-react-client
 * You can help by updating our documentation at "FreeFeed Wiki":https://github.com/FreeFeed/freefeed-server/wiki/FreeFeed-Wiki 
 * You can join discussions at "freefeed.net/ffdev":https://freefeed.net/ffdev group or at "Slack chat":https://freefeed.slack.com (you can start in #dev channel). Please send an email to "freefeed.net@gmail.com":mailto:freefeed.net@gmail.com to receive an invite to our Slack chat.
 * If you want to help some other way, please send email to "freefeed.net@gmail.com":mailto:freefeed.net@gmail.com. Include a short description of your skills, and how you think you can help. 
@@ -47,7 +47,7 @@ h2. About users and groups
 
 **Q:** Where can I find the list of all users?
 
-**A:** There is no such thing as a unified list of users yet. However, you can browse other users’ friend lists, especially if those users have lots of subscribers, like "https://freefeed.net/xekc":https://freefeed.net/xekc, for instance. Also, you can read our "introductions post":https://freefeed.net/freefeed/2bf84e10-8bf7-497d-b56f-14f4f0b52c1d, as well as introduce yourself in the comments.
+**A:** There is no such thing as a unified list of users yet. However, you can browse other users’ friend lists, especially if those users have lots of subscribers, like "@welcome":https://freefeed.net/welcome, for instance. Also, you can read our "introductions post":https://freefeed.net/freefeed/2bf84e10-8bf7-497d-b56f-14f4f0b52c1d, as well as introduce yourself in the comments.
 
 ---
 
@@ -59,13 +59,13 @@ h2. About users and groups
 
 **Q:** Where can I find the list of all groups?
 
-**A:** You can find a list of public groups at "https://davidmz.me/frfrfr/all-groups":https://davidmz.me/frfrfr/all-groups
+**A:** You can find a list of public groups at "https://freefeed.net/all-groups":https://freefeed.net/all-groups
 
 ---
 
 **Q:** How can I delete my account?
 
-**A:** Open "https://freefeed.net/settings/":https://freefeed.net/settings/ and click the link: "You can delete your account here".
+**A:** On "Delete account":https://freefeed.net/settings/deactivate page in Settings.
 
 ---
 
@@ -79,18 +79,13 @@ h2. About UI and terminology
 
 **Q:** What is ‘BetterFeed'?
 
-**A:** BetterFeed is an add-on for FreeFeed which improves the interface and provides additional features. For example, it is possible to like comments and quickly switch between several accounts. To install BetterFeed please follow the instruction on the add-on's site: "https://github.com/davidmz/BetterFeed2#betterfeed2":https://github.com/davidmz/BetterFeed2#betterfeed2
-
-It has a bunch of options in the right column which will be available upon installation.
-You can ask any questions about BetterFeed at "https://freefeed.net/betterfeed":https://freefeed.net/betterfeed.
-
-It is FreeFeed's add-on with a bunch of cool features and options. You can read more on them "here":https://freefeed.net/welcome/adaaee33-aff7-4c44-b0c1-5d7b0f7058fc.
+**A:** BetterFeed is a browser add-on for FreeFeed which improves the interface and provides some extra features like switching between accounts. To install it please follow instructions on "https://github.com/davidmz/BetterFeed2#betterfeed2":https://github.com/davidmz/BetterFeed2#betterfeed2. For BetterFeed support check out "@betterfeed":https://freefeed.net/betterfeed.
 
 ---
 
 **Q:** If I want to post a long text with paragraphs, how do I do that?
 
-**A:** You can use Shift + Enter to divide your text into paragraphs. Another option is to divide your text into separate comments: the first paragraph goes into the post body, the next one goes into the first comment, the third one goes into the second comment, etc.
+**A:** You can use Shift + Enter to insert a line break and split your text into paragraphs. Another option is to divide your text into separate comments: the first paragraph goes into the post body, the next one goes into the first comment, the third one goes into the second comment, etc.
 
 ---
 
@@ -108,42 +103,40 @@ It is FreeFeed's add-on with a bunch of cool features and options. You can read 
 
 **Q:** What is <notextile>^</notextile>, and how is it different from <notextile>^^</notextile>? 
 
-**A:** <notextile>^</notextile>, <notextile>^^</notextile>, ↑, ↑↑ and so on are the usual ways of pointing to the comment you mention, like ‘the one above,’ or ‘the one above of the above,’ etc. These symbols are marked grey in your comments, and when you hover your mouse over them, the comment they refer to lights up.
+**A:** <notextile>^</notextile>, <notextile>^^</notextile>, ↑, ↑↑ and so on are commonly used ways of referring to a comment above yours, like ‘the one above,’ or ‘the one above of the above,’ etc. These symbols are marked grey in your comments, and when you hover your mouse over them, the comment they refer to lights up.
 
 ---
 
-**Q:** If someone has liked my post, they really like it, right?
+**Q:** If someone has liked my post, that means they really like it, right?
 
-**A:** On FreeFeed likes are used for various purposes. It can be a sign of approval or gratitude, a way of subscribing to the comments (since all the posts you’ve liked are available under the link My Discussions in your right column, or under the link ‘N likes’ in your profile). Or it can be a way of sharing your post with another user: if you like a post, your friends are going to see it too.
-
----
-
-**Q:** What is display name (screen name)?
-
-**A:** FreeFeed users have not only logins (i.e. nicknames, i.e. user page address), they also have ‘display names,’ or ‘Screen Names.’ These are the names that appear in the feeds. You can change your display name every other minute, expressing a mood, or just fooling around. That’s why FreeFeed users often recognize each other by userpics. It is common here to address a person using their login with an ‘@’ before it. For example, the login of FreeFeed’s official news feed is ‘freefeed,’ its address page is freefeed.com/freefeed. But its display name is “FreeFeed ♡.” So, if someone wants to address this account, they type ‘@freefeed <what they have to say>.’ To quickly insert a user mention just click on a cloud to the left of the comment from that user.
+**A:** On FreeFeed likes are used for various purposes. It can be a sign of approval or gratitude, a way of subscribing to its comments (since all the posts you liked are available on My Discussions page, or under ‘N likes’ link in your profile). Or it can be a way of sharing your post with another user: if you like a post, your friends are going to see it too.
 
 ---
 
-**Q:** Where can I get the link to a separate post?
+**Q:** What is a "display name"?
 
-**A:** You can get it if you click on the timestamp right under the post body, next to the ‘Comment’ link. You can right-click it and choose ‘Copy’ from your browser pop-up menu.
+**A:** A "display name" (or a "screen name") is an optional custom name that a user can choose to display instead of their username. You can change your display name as much as you want for any reason, such as to express a mood, or to make a joke. That’s why FreeFeed users often recognize each other by userpics or usernames. It is common here to address a person using their username with an ‘@’ before it. For example, the login of FreeFeed’s official news feed is ‘freefeed,’ its address page is freefeed.com/freefeed. But its display name is “FreeFeed ♡.” So, if someone wants to address this account, they type ‘@freefeed <what they have to say>.’ To quickly insert a user mention just click on a cloud icon to the left of their comment, or select "Reply" from the menu next to their comment.
 
 ---
 
-h2. About Non-profit and Supervisory Board
+**Q:** How can I get a link to a particular post?
+
+**A:** You can get it from the "more" menu, or you can right-click on the post date and choose ‘Copy’ from your browser pop-up menu.
+
+---
+
+h2. About FreeFeed management and organization
 
 
-**Q:** What is Non-profit?
+**Q:** What is "The Non-profit"?
 
-**A:** It is an Estonian-based non-commercial organization managing FreeFeed’s development. You can find its Articles of Association "here":https://www.dropbox.com/s/wvff3n7zac4vao0/AoE%20freefeed.net%20v2.pdf?dl=0. 
-
-The Non-profit has a Management Board comprised of Managing Director (MD) "https://freefeed.net/kukutz":https://freefeed.net/kukutz and Chief Technical Officer (CTO) "https://freefeed.net/indeyets":https://freefeed.net/indeyets.
+**A:** FreeFeed the website is managed by FreeFeed MTÜ, the non-commercial organization based in Estonia which manages FreeFeed development. You can find its Articles of Association "here":https://www.dropbox.com/s/wvff3n7zac4vao0/AoE%20freefeed.net%20v2.pdf?dl=0. The Non-profit has a Management Board comprised of Managing Director (MD) "https://freefeed.net/kukutz":https://freefeed.net/kukutz and Chief Technical Officer (CTO) "https://freefeed.net/indeyets":https://freefeed.net/indeyets.
 
 ---
 
 **Q:** What is Supervisory Board?
 
-**A:** It is a group of FreeFeed users (usually ten), elected by the FreeFeed community, who provide independent assessment of the work volunteers and the Board of directors do. They are, so to speak, the Non-profit’s critical mind, or the free press. Supervisory Board disciplines the Board of directors and helps them see things clearly and objectively. You can contact Supervisory Board at "https://freefeed.net/nabsovet":https://freefeed.net/nabsovet. 
+**A:** It is a group of FreeFeed users (usually ten), elected by the FreeFeed community, who provide independent assessment of the work that volunteers and the Board of directors do. They are, so to speak, the Non-profit’s critical mind, or the free press. Supervisory Board disciplines the Board of directors and helps them see things clearly and objectively. You can contact Supervisory Board at "https://freefeed.net/nabsovet":https://freefeed.net/nabsovet. 
 
 At the moment Supervisory Board includes: 
   - "https://freefeed.net/lavale":https://freefeed.net/lavale
