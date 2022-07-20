@@ -148,6 +148,5 @@ At the moment Supervisory Board includes:
   - "https://freefeed.net/eth0":https://freefeed.net/eth0
   - "https://freefeed.net/marynka":https://freefeed.net/marynka
   - "https://freefeed.net/dsumin":https://freefeed.net/dsumin
-  - "https://freefeed.net/adworse":https://freefeed.net/adworse
 
 You can read more on Supervisory Board "here":https://docs.google.com/document/d/1NpgmsiQEFNtBpdui2zB43s1VX5z7I4_rPBYPbAdO7fk/edit?usp=sharing.
