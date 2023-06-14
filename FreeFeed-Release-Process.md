@@ -24,7 +24,7 @@ Technically it is done like this:
 1. Check that CHANGELOG.md includes everything it should have. Edit and commit if needed.
 2. Switch to `release` branch, merge 'stable' into 'release'
 3. Set current date in `CHANGELOG.md` and `src/components/footer.jsx`. Add commit with "Release 1.2.3" message (use real version number)
-4. Create signed tag: `git tag -s freefeed_release_1.2.3`
+4. Create signed tag: `git tag -s freefeed_release_1.2.3 -m "Release 1.2.3"`
 5. `git push --tags origin release`
 
 ## Post-release steps
