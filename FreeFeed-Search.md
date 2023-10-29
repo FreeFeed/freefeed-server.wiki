@@ -31,7 +31,7 @@ Some operators take user names as arguments. For such operators, you can use a s
 * in-comments:
 * from:
 * to:
-* author:
+* by: / author:
 * in:
 * in-my:
 * commented-by:
@@ -96,10 +96,10 @@ The "in:" operator has the "group:" alias, it left for compatibility.
 
 ### Content author
 
-**author:user1,user2** performs search only in content written by user1 or user2.
+**by:user1,user2** or **author:user1,user2** performs search only in content written by user1 or user2.
 
-The "content" is defined by the current search scope. By default it is the posts and comments bodies: `cat author:alice` will search the "cat" word in all the posts and comments bodies written by Alice.
+The "content" is defined by the current search scope. By default it is the posts and comments bodies: `cat by:alice` will search the "cat" word in all the posts and comments bodies written by Alice.
 
-`in-body: author:alice cat` will search the "cat" word only in bodies of posts written by Alice. In this context the 'author:' works in the same way as 'from:'.
+`in-body: by:alice cat` will search the "cat" word only in bodies of posts written by Alice. In this context the 'by:' works in the same way as 'from:'.
 
-`in-comments: author:alice cat` will search the "cat" word in comments written by Alice only.
+`in-comments: by:alice cat` will search the "cat" word in comments written by Alice only.
