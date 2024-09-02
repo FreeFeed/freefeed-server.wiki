@@ -30,13 +30,33 @@ Some operators take user names as arguments. For such operators, you can use a s
 * in-body:
 * in-comments:
 * from:
-* to:
-* by: / author:
+* author: / by:
 * in:
 * in-my:
 * commented-by:
 * liked-by:
+* cliked-by:
+* to:
+* has:
+* is:
+* comments: *(interval)*
+* likes: *(interval)*
+* clikes: *(interval)*
+* date: *(interval)*
+* post-date: *(interval)*
 
+### Interval operators
+
+Some operators allow to specify the interval of the values. The interval syntax is common for all such operators, see the `comments:` syntax below as an example.
+* `comments:N` means exactly N comments
+* `comments:=N` is the same as `comments:N`
+* `comments:<N` means less than N comments
+* `comments:>N` means more than N comments
+* `comments:<=N` means less than or equal to N comments
+* `comments:>=N` means more than or equal to N comments
+* `comments:N1..N2` means at least N1 and at most N2 comments
+* `comments:N1..*` is the same as `comments:>=N1`
+* `comments:*..N2` is the same as `comments:<=N2`
 
 ### Global search scope
 
@@ -64,7 +84,7 @@ Local search scope operators are similar to global ones, but without switching t
 
 Example: `cat in-body:mouse dog` — the "cat" and "dog" will be searched in posts and comments, but the "mouse" will be searched in posts only.
 
-### Posts filtering
+### Content filtering
 
 **from:user1,user2** limits search to posts written by user1 or user2. The `from:alice cat` query will search "cat" in posts written by Alice _and in any their comments_ (not only in Alice's comments').
 
@@ -94,7 +114,33 @@ The "in:" operator has the "group:" alias, it left for compatibility.
 
 `cat liked-by:alice` will find all posts liked by Alice with the "cat" word.
 
-### Content author
+**cliked-by:user1,user2** limits search to comments liked by user1 or user2.
+
+`cat cliked-by:alice` will find all comments liked by Alice with the "cat" word.
+
+Since `cliked-by:` makes sense only for comments, it switches the search scope to comments. So the query `cat cliked-by:alice` is equal to `in-comments: cat cliked-by:alice`. Being used in post body scope (like `in-body: cliked-by:...`), `cliked-by:` is ignored.
+
+**is:private,protected** limits search to posts with the specified visibility. These are `private`, `protected` and `public`.
+
+**has:images,audio** limits search to posts with files of the specified type. You can specify the concrete file type (only `images` or `audio` for now), or search for any files using the `has:files` form. You can also specify the file extension, for example `has:mp3` will search for files with the `mp3` extension.
+
+**comments:*(interval)*** limits search to posts with the specified number of comments.
+
+**likes:*(interval)*** limits search to posts with the specified number of likes.
+
+**clikes:*(interval))*** limits search to comments with the specified number of likes.
+
+Since `clikes:` makes sense only for comments, it switches the search scope to comments. So the query `cat clikes:1` is equal to `in-comments: cat clikes:1`. Being used in post body scope (like `in-body: clikes:...`), `clikes:` is ignored.
+
+**date:*(interval)*** and **post-date:*(interval)*** limits search to content published on the specified date. 
+
+Dates should be in the format `YYYY-MM-DD`, `YYYY-MM` or just `YYYY`. A date with a year only matches any time in that year. A date with a month and year matches any time in that month and year. A date with a day, month, and year matches any time at that specific date.
+
+The `date:` operator defines the date of the content being searched. The `foo date:2020-01-01` will search the "foo" word in posts published on 2020-01-01 or in comments published on 2020-01-01 (even if the post date is different).
+
+The `post-date:` always sets the post date. The `in-comments: foo post-date:2020-01-01` will search the "foo" word in comments to posts published on 2020-01-01.
+
+### Content authorship
 
 **by:user1,user2** or **author:user1,user2** performs search only in content written by user1 or user2.
 
