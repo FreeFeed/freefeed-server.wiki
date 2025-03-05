@@ -16,7 +16,6 @@ Update safe dependencies. It should be limited to patch-level updates (change of
 Technically it is done like this:
 
 * `yarn set version stable` (upgrade YARN)
-* `yarn plugin import interactive-tools` (upgrade YARN's plugin)
 * `yarn upgrade-interactive` — select required updates using rules given above and wait till it succeeds.
 * `rm -rf yarn.lock node_modules; yarn install` to upgrade indirect dependencies.
 
