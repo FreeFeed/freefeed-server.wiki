@@ -1,6 +1,6 @@
 This document describes the PostgreSQL search configuration used on freefeed.net.
 
-Unzip files from the [dictionaries archive](./assets/dictionaries.zip) to the PostgreSQL _tsearch_data_ directory (it may be _/usr/share/postgresql/tsearch_data_ or a similar path). Copy [freefeed_prefix_fixes.syn](./assets/freefeed_prefix_fixes.syn) to the same directory. The files must be installed on every PostgreSQL server that executes search queries, including replicas.
+Unzip files from the [dictionaries archive](./assets/dictionaries.zip) to the PostgreSQL _tsearch_data_ directory (it may be _/usr/share/postgresql/tsearch_data_ or a similar path). The archive contains the files from [assets/dictionaries](./assets/dictionaries/). Install them on every PostgreSQL server that executes search queries, including replicas.
 
 The directory used by a particular PostgreSQL installation can be found with:
 
@@ -58,31 +58,34 @@ ALTER TEXT SEARCH CONFIGURATION public.freefeed_fts
 
 Configure your freefeed-server instance to use 'public.freefeed_fts' as _postgres.textSearchConfigName_.
 
-## Updating an existing configuration
+## Updating the dictionary files
 
-For a database already configured according to an earlier version of this document:
+For a database already configured as described above:
 
-1. Copy [freefeed_prefix_fixes.syn](./assets/freefeed_prefix_fixes.syn) to the PostgreSQL _tsearch_data_ directory on every server.
-2. Create the synonym dictionary and add it as the first dictionary for Russian words:
+1. Replace the corresponding files in the PostgreSQL _tsearch_data_ directory with all files from the [dictionaries archive](./assets/dictionaries.zip) on every server, including replicas.
+2. Reload all file-based dictionaries in every writable database that uses them. Physical replicas receive these catalog changes from the primary and do not need a separate SQL command:
 
 ```sql
 BEGIN;
 
-CREATE TEXT SEARCH DICTIONARY public.freefeed_prefix_fixes (
-    TEMPLATE = synonym,
-    synonyms = freefeed_prefix_fixes
+ALTER TEXT SEARCH DICTIONARY public.hunspell_en_us (
+    dictfile = en_us,
+    afffile = en_us
 );
 
-ALTER TEXT SEARCH DICTIONARY public.freefeed_prefix_fixes
-  OWNER TO freefeed;
+ALTER TEXT SEARCH DICTIONARY public.hunspell_ru_ru_aot_e (
+    dictfile = ru_ru_aot_e,
+    afffile = ru_ru_aot_e
+);
 
-ALTER TEXT SEARCH CONFIGURATION public.freefeed_fts
-  ALTER MAPPING FOR word, hword, hword_part WITH freefeed_prefix_fixes, hunspell_ru_ru_aot_e, russian_stem_frf;
+ALTER TEXT SEARCH DICTIONARY public.freefeed_prefix_fixes (
+    synonyms = freefeed_prefix_fixes
+);
 
 COMMIT;
 ```
 
-The order is significant: PostgreSQL stops at the first dictionary that recognizes a token. The synonym dictionary protects selected words from incorrect prefix removal by the Hunspell dictionary.
+Copy the files before reloading the dictionaries. PostgreSQL reads their contents when `ALTER TEXT SEARCH DICTIONARY` runs.
 
 Verify the resulting configuration:
 
@@ -90,12 +93,12 @@ Verify the resulting configuration:
 SELECT token, dictionary, lexemes
 FROM ts_debug(
   'public.freefeed_fts',
-  'панда панде дед деда архив архивом макрос макроса недолей недоля'
+  'дочь дочери дочерям панда дед архив макрос'
 )
 WHERE alias = 'word';
 ```
 
-The protected words and their forms should be recognized by _freefeed_prefix_fixes_. For example, _панда_ must produce `{панда}`, _архивом_ must produce `{архив}`, and _недолей_ must produce `{недолив}`. The unrelated word _недоля_ must still produce `{недоля}`.
+The forms of _дочь_ should be recognized by _freefeed_prefix_fixes_ and produce `{дочь}`. The other words should be recognized by _hunspell_ru_ru_aot_e_ without unrelated lexemes produced by prefix removal.
 
 ## Existing search vectors
 
@@ -110,16 +113,21 @@ FreeFeed stores search vectors in the following columns:
 
 These values must be regenerated in batches using FreeFeed's `toTSVector()` implementation. A plain `REINDEX` is not sufficient because the old lexemes are stored in the column values. Replacing them with a direct `to_tsvector()` call is also not equivalent: the server additionally handles links, mentions, hashtags, and exact-word lexemes.
 
-The `users.username_tsvector` column does not use this text search configuration and does not need to be regenerated.
+Run the following commands from the _freefeed-server_ repository:
 
-## Updating the synonym file
-
-After replacing _freefeed_prefix_fixes.syn_ on every PostgreSQL server, reload the dictionary configuration:
-
-```sql
-ALTER TEXT SEARCH DICTIONARY public.freefeed_prefix_fixes (
-    synonyms = freefeed_prefix_fixes
-);
+```bash
+yarn babel bin/reindex_search.js --restart
+yarn babel bin/reindex_accounts.js --restart
 ```
 
-Stored search vectors must be regenerated again after changing the synonym rules.
+The second command also regenerates `users.username_tsvector`, although that column does not use this text search configuration.
+
+## Updating the archive
+
+Enable the tracked pre-commit hook once per checkout:
+
+```sh
+git config core.hooksPath .githooks
+```
+
+When files in _assets/dictionaries_ are staged, the hook rebuilds and stages _assets/dictionaries.zip_. The commit is rejected if that directory also contains unstaged changes.
