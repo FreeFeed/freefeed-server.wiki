@@ -1,0 +1,21 @@
+#!/bin/sh
+set -eu
+
+root=$(git rev-parse --show-toplevel)
+
+git -C "$root" diff --cached --quiet -- assets/dictionaries && exit 0
+
+if git -C "$root" status --porcelain -- assets/dictionaries | grep -Eq '^.[^ ]'; then
+  echo >&2 "Cannot build assets/dictionaries.zip: assets/dictionaries has unstaged changes."
+  echo >&2 "Stage or discard them, then commit again."
+  exit 1
+fi
+
+if ! command -v zip >/dev/null 2>&1; then
+  echo >&2 "Cannot build assets/dictionaries.zip: zip is not installed."
+  exit 1
+fi
+
+cd "$root/assets/dictionaries"
+zip -q -X -FS ../dictionaries.zip ./*
+git -C "$root" add assets/dictionaries.zip
